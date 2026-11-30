@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="Share your robotics actuator and drone motor requirements with Sparrow Robotics.">
+  <title>Actuator Configurator — Sparrow Robotics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f6f5f1;--white:#fff;--ink:#202620;--muted:#737b72;--soft:#f0f0e9;--line:#dedfd6;--accent:#bd693e;--accent-dark:#96512f;--green:#405747;--max:1160px;--shadow:0 18px 55px rgba(39,49,41,.055)
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.7 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.mono,.eyebrow,.navlinks,.micro,.section-kicker,.field label,.group-title,.btn,.footer{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.12em}.topline{height:4px;background:linear-gradient(90deg,var(--accent),#e8c3a9 46%,#dfe4db 100%)}
+    header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:800;letter-spacing:.13em}.brandmark{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--accent);color:var(--accent);transform:rotate(45deg)}.brandmark span{transform:rotate(-45deg)}.brand small{display:block;font:9px 'DM Mono',monospace;color:#828a80;letter-spacing:.19em;margin-top:3px}.navlinks{display:flex;gap:30px;color:#657066;font-size:10px}.navlinks a:hover{color:var(--accent)}.nav-cta{font:10px 'DM Mono',monospace;letter-spacing:.1em;border:1px solid #b9bdb2;padding:12px 15px}.nav-cta:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .intro{padding:76px 0 42px;display:block;max-width:930px}.eyebrow{color:var(--accent);display:flex;gap:12px;align-items:center;font-size:10px}.eyebrow:before{content:'';width:27px;height:1px;background:var(--accent)}h1{font-size:clamp(42px,6vw,76px);line-height:1.01;letter-spacing:-.075em;font-weight:600;margin:23px 0 18px;max-width:800px}h1 em{font-style:normal;color:var(--accent)}.intro p{max-width:610px;color:var(--muted);font-size:14px;line-height:1.9;margin:0}.intro-aside{border-left:1px solid var(--line);padding:8px 0 8px 24px;color:#70786f;font-size:12px;line-height:1.9}.intro-aside b{display:block;color:var(--accent);font:10px 'DM Mono',monospace;letter-spacing:.12em;margin-bottom:8px}
+    .form-layout{display:block;max-width:930px;margin:0 auto;padding-bottom:90px}.form-shell{min-width:0}.form-section{background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow);padding:31px 34px;margin-bottom:14px}.section-head{display:flex;gap:17px;align-items:flex-start;padding-bottom:19px;border-bottom:1px solid var(--line);margin-bottom:21px}.section-no{font:10px 'DM Mono',monospace;color:var(--accent);padding-top:7px;white-space:nowrap}.section-head h2{font-size:25px;line-height:1.18;letter-spacing:-.055em;font-weight:600;margin:0 0 5px}.section-head p{display:none}.group-title{font-size:9px;color:#5d685d;padding:18px 0 12px;margin-top:4px;border-top:1px solid #ecece6}.group-title:first-child{border-top:0;padding-top:0;margin-top:0}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}.field.full{grid-column:1/-1}.field label{display:block;color:#647064;font-size:9px;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;background:#fbfbf8;border:1px solid #d9ddd4;color:#263027;padding:12px 13px;font:12px Manrope,sans-serif;outline:none;border-radius:0;transition:border-color .2s,box-shadow .2s}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(189,105,62,.08)}.field input::placeholder,.field textarea::placeholder{color:#a0a69b}.field textarea{min-height:92px;resize:vertical}.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#667267 50%),linear-gradient(135deg,#667267 50%,transparent 50%);background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}.unit{position:relative}.unit input{padding-right:58px}.unit em{position:absolute;right:12px;top:12px;color:#778176;font:10px 'DM Mono',monospace;font-style:normal}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.choices.three{grid-template-columns:repeat(3,minmax(0,1fr))}.choice{position:relative;min-width:0}.choice input{position:absolute;opacity:0;pointer-events:none}.choice span{display:flex;align-items:flex-start;min-height:46px;padding:11px 12px;border:1px solid #dce0d7;background:#fbfbf8;color:#526052;font-size:11px;line-height:1.45;cursor:pointer;transition:.18s}.choice span:before{content:'';width:12px;height:12px;border:1px solid #aab2a7;margin-right:10px;margin-top:1px;flex:none}.choice input:checked+span{border-color:var(--accent);background:#fbf4ef;color:#273027}.choice input:checked+span:before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px #fbf4ef}.choice.multi span:before{border-radius:2px}.hint{font-size:10px;color:#858d82;margin:8px 0 0}.submit-wrap{background:#fff;border:1px solid var(--line);padding:28px 32px;box-shadow:var(--shadow)}.submit-wrap p{font-size:11px;color:var(--muted);margin:0 0 18px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:14px 19px;background:var(--accent);color:#fff;border:1px solid var(--accent);font-size:10px;cursor:pointer;transition:.2s}.btn:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.btn.secondary{background:transparent;color:#394439;border-color:#cbd2c8}.btn.secondary:hover{border-color:var(--accent);color:var(--accent)}.success{display:none;margin-top:18px;padding:17px;background:#f2f5ee;border:1px solid #cfd9c8}.success.show{display:block}.success h3{font-size:18px;margin:0 0 4px}.success p{font-size:11px;color:#687568;margin:0 0 12px}.footer{border-top:1px solid var(--line);padding:28px 0 42px;color:#7c847a;display:flex;justify-content:space-between;gap:25px;font-size:9px}.footer a:hover{color:var(--accent)}
+    @media(max-width:900px){.intro{padding-top:58px}.navlinks{gap:15px}}
+    @media(max-width:600px){.wrap{width:calc(100% - 30px)}header{height:70px}.navlinks a:not(:last-child){display:none}.nav-cta{display:none}.intro{padding:51px 0 28px}h1{font-size:48px}.form-section{padding:24px 17px}.section-head{gap:11px}.section-head h2{font-size:22px}.field-grid,.choices,.choices.three{grid-template-columns:1fr}.field.full{grid-column:auto}.submit-wrap{padding:23px 18px}.footer{flex-direction:column}}
+  </style>
+<style id="warm-editorial-redesign">
+:root{--paper:#FAF8F5;--white:#FFFFFF;--ink:#1A1D1A;--muted:#575B57;--soft:#F2EFE9;--line:#E6E1D6;--accent:#E05A2B;--accent-dark:#C94B24;--green:#2C423B;--shadow:0 14px 38px rgba(61,52,39,.065)}
+html{scroll-behavior:smooth}body{background:#FAF8F5;color:#1A1D1A}.topline{background:linear-gradient(90deg,#E05A2B,#E9A477 48%,#DDE6DE)}header{border-color:#E6E1D6}.brandmark{border-color:#E05A2B;color:#E05A2B;border-radius:50%;transform:none}.brandmark span{transform:none}.brand small{color:#777B75}.navlinks{color:#575B57}.navlinks a:hover,.footer a:hover{color:#E05A2B}.nav-cta{border:1px solid #D8CFC1;border-radius:9999px;padding:12px 19px}.nav-cta:hover{background:#2C423B;color:#fff;border-color:#2C423B}
+.intro{padding-top:84px}.eyebrow{color:#E05A2B}.eyebrow:before{background:#E05A2B}h1{color:#1A1D1A}h1 em{color:#E05A2B}.intro p{color:#575B57}.form-layout{padding-bottom:110px}.form-section,.submit-wrap{background:#fff;border:1px solid #E6E1D6;border-radius:18px;box-shadow:0 14px 38px rgba(61,52,39,.055);padding:32px 35px;margin-bottom:16px}.section-head{border-color:#E6E1D6}.section-no{color:#E05A2B}.section-head h2{color:#1A1D1A}.group-title{color:#2C423B;border-color:#EEE9E0}.field label{color:#575B57}.field input,.field select,.field textarea{background:#F9F7F3;border:1px solid #E6E1D6;color:#1A1D1A;border-radius:10px;padding:13px 14px;transition:border-color .25s ease,box-shadow .25s ease,background .25s ease}.field input:focus,.field select:focus,.field textarea:focus{border-color:#E05A2B;box-shadow:0 0 0 3px rgba(224,90,43,.13);background:#fff}.field input::placeholder,.field textarea::placeholder{color:#999B94}.field select{background-color:#F9F7F3}.choice span{background:#F9F7F3;border:1px solid #E6E1D6;border-radius:10px;color:#575B57;transition:background .25s ease,border-color .25s ease,transform .25s ease}.choice span:before{border-color:#AEB4AA;border-radius:3px}.choice input:checked+span{border-color:#E05A2B;background:#FCF0EA;color:#1A1D1A}.choice input:checked+span:before{background:#E05A2B;border-color:#E05A2B;box-shadow:inset 0 0 0 3px #FCF0EA}.hint{color:#777B75}.submit-wrap{background:#F2EFE9}.submit-wrap p{color:#575B57}.btn{background:#E05A2B;border:1px solid #E05A2B;border-radius:9999px;padding:15px 23px;transition:transform .25s ease,background .25s ease,box-shadow .25s ease}.btn:hover{background:#C94B24;border-color:#C94B24;transform:translateY(-2px);box-shadow:0 8px 22px rgba(224,90,43,.18)}.btn.secondary{background:#fff;color:#2C423B;border-color:#D8CFC1}.btn.secondary:hover{background:#2C423B;color:#fff;border-color:#2C423B}.success{background:#E4EAE5;border:1px solid #CAD7CE;border-radius:12px}.success h3{color:#1A1D1A}.success p{color:#575B57}.footer{border-color:#E6E1D6;color:#777B75}
+@media(max-width:600px){.form-section,.submit-wrap{padding:23px 17px;border-radius:15px}.intro{padding-top:56px}}
+</style>
+
+<style id="engineering-configurator-ui-polish">
+:root{--paper:#FAF8F5;--white:#FFFFFF;--ink:#1A1D1A;--muted:#575B57;--soft:#F2EFE9;--line:#E6E1D6;--accent:#E05A2B;--accent-dark:#C94B24;--green:#2C423B;--shadow:0 14px 38px rgba(61,52,39,.065)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:#FAF8F5;color:#1A1D1A}
+a,a:link,a:visited{text-decoration:none;color:inherit}
+a:hover{text-decoration:none}
+.wrap{width:min(1160px,calc(100% - 48px));margin:0 auto}
+header{position:sticky;top:0;z-index:50;height:76px;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:0 22px;background:rgba(250,248,245,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #E6E1D6;border-top:0;border-radius:0 0 16px 16px;box-shadow:0 8px 24px rgba(61,52,39,.045)}
+.brand{flex:none;color:#1A1D1A;text-decoration:none}.brandmark{border-color:#E05A2B;color:#E05A2B;border-radius:50%;transform:none}.brandmark span{transform:none}.brand small{color:#777B75}
+.navlinks{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.5vw,32px);margin-left:auto;color:#575B57;font-size:10px;white-space:nowrap}
+.navlinks a{color:#575B57;text-decoration:none;transition:color .25s ease,opacity .25s ease}.navlinks a:hover{color:#E05A2B}
+.nav-cta{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:12px 20px;border:1px solid #E05A2B;border-radius:9999px;background:#E05A2B;color:#fff!important;font:10px 'DM Mono',monospace;letter-spacing:.1em;text-decoration:none;transition:background .25s ease,transform .25s ease,box-shadow .25s ease}.nav-cta:hover{background:#C94B24;border-color:#C94B24;color:#fff!important;transform:translateY(-2px);box-shadow:0 7px 18px rgba(224,90,43,.18)}
+.intro{max-width:860px;padding:78px 0 42px;margin:0 auto}.eyebrow{color:#E05A2B}.eyebrow:before{background:#E05A2B}h1{color:#1A1D1A;max-width:800px}h1 em{color:#E05A2B}.intro p{color:#575B57}
+.form-layout{width:100%;max-width:860px;margin:0 auto;padding:0 0 100px}.form-shell{width:100%;min-width:0}
+.form-section{margin:0 0 28px;padding:30px 32px;background:#fff;border:1px solid #E6E1D6;border-radius:18px;box-shadow:0 12px 32px rgba(61,52,39,.05);transition:border-color .25s ease,box-shadow .25s ease}
+.form-section:hover{border-color:#DDD4C7;box-shadow:0 16px 38px rgba(61,52,39,.065)}
+.section-head{gap:14px;align-items:center;padding:0 0 19px;margin:0 0 22px;border-bottom:1px solid #EEE9E0}
+.section-no{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:27px;padding:0 9px;border-radius:9999px;background:#FDF0EA;color:#E05A2B;font:10px 'DM Mono',monospace;letter-spacing:.06em;white-space:nowrap}
+.section-head h2{margin:0;color:#1A1D1A;font-size:clamp(21px,2.5vw,25px);line-height:1.2;letter-spacing:-.045em;font-weight:700}
+.group-title{padding:16px 0 11px;margin:5px 0 0;border-top:1px solid #EEE9E0;color:#2C423B;font-size:9px;letter-spacing:.12em}
+.group-title:first-child{padding-top:0;margin-top:0;border-top:0}
+.field-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.field{min-width:0}.field.full{grid-column:1/-1}.field label{display:block;margin:0 0 8px;color:#575B57;font-size:9px;letter-spacing:.11em;line-height:1.45}
+.field input,.field select,.field textarea{width:100%;height:44px;padding:10px 13px;border:1px solid #DFD9CE;border-radius:10px;background:#FCFBF9;color:#1A1D1A;font:13px Manrope,system-ui,sans-serif;outline:none;transition:border-color .25s ease,box-shadow .25s ease,background .25s ease}
+.field textarea{height:auto;min-height:112px;padding:12px 13px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#E05A2B;background:#fff;box-shadow:0 0 0 3px rgba(224,90,43,.15)}
+.field input::placeholder,.field textarea::placeholder{color:#92958E}
+.field select{appearance:none;padding-right:38px;background-color:#FCFBF9;background-image:linear-gradient(45deg,transparent 50%,#68736B 50%),linear-gradient(135deg,#68736B 50%,transparent 50%);background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.unit{position:relative;display:block}.unit input{padding-right:64px}.unit em{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:4px 7px;border:1px solid #E6E1D6;border-radius:6px;background:#F2EFE9;color:#68716A;font:9px 'DM Mono',monospace;font-style:normal;pointer-events:none}
+.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.choices.three{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
+.choice{position:relative;display:block;min-width:0;cursor:pointer}.choice input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.choice span{display:flex;align-items:center;min-height:46px;height:100%;padding:10px 14px;border:1px solid #E6E1D6;border-radius:10px;background:#FCFBF9;color:#575B57;font-size:11px;line-height:1.45;cursor:pointer;transition:background .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease,transform .25s ease}
+.choice span:before{content:'';width:13px;height:13px;flex:none;margin:0 10px 0 0;border:1px solid #AEB4AA;border-radius:4px;background:#fff;transition:all .2s ease}
+.choice:not(.multi) span:before{border-radius:50%}
+.choice:hover span{border-color:#D6B6A5;background:#fff;transform:translateY(-1px)}
+.choice input:checked+span{border-color:#E05A2B;background:#FDF4F0;color:#1A1D1A;font-weight:700;box-shadow:0 0 0 1px rgba(224,90,43,.08)}
+.choice input:checked+span:before{background:#E05A2B;border-color:#E05A2B;box-shadow:inset 0 0 0 3px #FDF4F0}
+.choice input:focus-visible+span{outline:3px solid rgba(224,90,43,.18);outline-offset:2px}
+.hint{margin:9px 0 0;color:#777B75;font-size:10px}
+.submit-wrap{margin:0;padding:30px 32px;background:#F2EFE9;border:1px solid #E6E1D6;border-radius:18px;box-shadow:0 12px 32px rgba(61,52,39,.045);text-align:center}
+.submit-wrap p{margin:0 auto 20px;max-width:620px;color:#575B57;font-size:11px}
+.btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:13px 22px;border:1px solid #E05A2B;border-radius:9999px;background:#E05A2B;color:#fff;font:10px 'DM Mono',monospace;letter-spacing:.1em;cursor:pointer;text-decoration:none;transition:background .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+.btn:hover{background:#C94B24;border-color:#C94B24;transform:translateY(-2px);box-shadow:0 8px 20px rgba(224,90,43,.18)}
+.btn.secondary{background:#fff;border-color:#D8CFC1;color:#2C423B}.btn.secondary:hover{background:#2C423B;border-color:#2C423B;color:#fff}
+.success{margin-top:22px;padding:24px;background:#EBF0EC;border:1px solid #D5E0D8;border-radius:14px;text-align:left}.success h3{margin:0 0 7px;color:#1A1D1A;font-size:20px;letter-spacing:-.035em}.success p{margin:0 0 17px;color:#575B57;font-size:11px;line-height:1.7}.success .btn{margin:0 8px 0 0}.success .btn.secondary{background:transparent}.success .btn.secondary:hover{background:#2C423B}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:25px 0 38px;border-top:1px solid #E6E1D6;color:#575B57;font-size:9px;letter-spacing:.09em}.footer a,.footer a:visited{color:#575B57;text-decoration:none;transition:color .25s ease}.footer a:hover{color:#E05A2B;text-decoration:none}
+@media(max-width:900px){.intro{padding-top:62px}.form-layout{max-width:860px}.navlinks{gap:15px}}
+@media(max-width:640px){.wrap{width:calc(100% - 28px)}header{height:68px;padding:0 13px;gap:10px}.brand{font-size:11px;gap:9px}.brandmark{width:28px;height:28px}.navlinks{gap:10px;font-size:8px;letter-spacing:.06em}.navlinks a:nth-child(2){display:none}.nav-cta{padding:10px 13px;font-size:9px}.intro{padding:52px 0 30px}h1{font-size:clamp(40px,11vw,54px)}.form-section{padding:23px 17px;margin-bottom:20px;border-radius:15px}.section-head{gap:11px}.section-head h2{font-size:21px}.field-grid{grid-template-columns:1fr;gap:15px}.field.full{grid-column:auto}.choices,.choices.three{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.choice span{padding:10px 11px;font-size:10px}.submit-wrap{padding:23px 16px}.submit-wrap .btn{width:100%}.success{padding:18px}.success .btn{width:100%;margin:0 0 9px}.footer{align-items:flex-start;flex-direction:column;gap:10px;padding:22px 0 30px}}
+@media(max-width:390px){.navlinks a:not(:last-child){display:none}.choices,.choices.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <div class="topline"></div>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html"><span class="brandmark"><span>S</span></span><span>SPARROW<small>ROBOTICS</small></span></a>
+      <nav class="navlinks"><a href="index.html#platforms">PLATFORMS</a><a href="index.html#engineering">ENGINEERING</a><a href="configurator.html">CONFIGURATOR</a></nav>
+      <a class="nav-cta" href="index.html#contact">CONTACT ↗</a>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow">ENGINEERING / CONFIGURATOR</div>
+      <h1>Design the actuator around your robot, <em>not the other way around.</em></h1>
+      <p>Share what you run today and what you would change. Complete the fields you can; we can discuss the rest together.</p>
+    </section>
+
+    <div class="form-layout">
+      <main class="form-shell">
+        <form id="configForm">
+          <section class="form-section">
+            <div class="section-head"><div class="section-no">01</div><div><h2>What you are building</h2></div></div>
+            <div class="group-title">Type of robot</div>
+            <div class="choices three">
+              <label class="choice"><input type="radio" name="robotType" value="Humanoid"><span>Humanoid</span></label>
+              <label class="choice"><input type="radio" name="robotType" value="Quadruped"><span>Quadruped</span></label>
+              <label class="choice"><input type="radio" name="robotType" value="Arm or manipulator"><span>Arm or manipulator</span></label>
+              <label class="choice"><input type="radio" name="robotType" value="Hand or gripper"><span>Hand or gripper</span></label>
+              <label class="choice"><input type="radio" name="robotType" value="Exoskeleton or wearable"><span>Exoskeleton or wearable</span></label>
+              <label class="choice"><input type="radio" name="robotType" value="Mobile robot"><span>Mobile robot</span></label>
+              <label class="choice"><input type="radio" name="robotType" value="Drone or UAV"><span>Drone or UAV</span></label>
+              <label class="choice"><input type="radio" name="robotType" value="Something else"><span>Something else</span></label>
+            </div>
+            <div class="group-title">What you need from us</div>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="need" value="Rotary actuator (motor, gearbox, driver)"><span>Rotary actuator (motor, gearbox, driver)</span></label>
+              <label class="choice"><input type="radio" name="need" value="Frameless motor"><span>Frameless motor</span></label>
+              <label class="choice"><input type="radio" name="need" value="Drone motor"><span>Drone motor</span></label>
+              <label class="choice"><input type="radio" name="need" value="Not sure yet"><span>Not sure yet</span></label>
+            </div>
+            <div class="field-grid" style="margin-top:16px">
+              <div class="field full"><label for="joint">WHICH JOINT OR FUNCTION IS THIS FOR?</label><input id="joint" name="joint" placeholder="e.g. hip, knee, shoulder, wheel drive, propulsion"></div>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-head"><div class="section-no">02</div><div><h2>What you use today</h2></div></div>
+            <div class="field-grid">
+              <div class="field full"><label for="current">ACTUATOR OR MOTOR YOU ARE USING TODAY</label><input id="current" name="current" placeholder="e.g. CubeMars AK80-9, custom frameless plus harmonic drive"></div>
+              <div class="field full"><label for="change">WHAT WOULD YOU CHANGE ABOUT IT?</label><textarea id="change" name="change" placeholder="Describe the changes you would like to make..."></textarea></div>
+            </div>
+            <div class="group-title">What is holding you back?</div>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" name="barrier" value="Torque density"><span>Torque density</span></label>
+              <label class="choice"><input type="checkbox" name="barrier" value="Weight"><span>Weight</span></label>
+              <label class="choice"><input type="checkbox" name="barrier" value="Size or form factor"><span>Size or form factor</span></label>
+              <label class="choice"><input type="checkbox" name="barrier" value="Heat"><span>Heat</span></label>
+              <label class="choice"><input type="checkbox" name="barrier" value="Backdrivability"><span>Backdrivability</span></label>
+              <label class="choice"><input type="checkbox" name="barrier" value="Backlash or precision"><span>Backlash or precision</span></label>
+              <label class="choice"><input type="checkbox" name="barrier" value="Noise"><span>Noise</span></label>
+              <label class="choice"><input type="checkbox" name="barrier" value="Driver or firmware"><span>Driver or firmware</span></label>
+              <label class="choice"><input type="checkbox" name="barrier" value="Cost"><span>Cost</span></label>
+              <label class="choice"><input type="checkbox" name="barrier" value="Lead time or supply"><span>Lead time or supply</span></label>
+              <label class="choice"><input type="checkbox" name="barrier" value="Country of origin"><span>Country of origin</span></label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-head"><div class="section-no">03</div><div><h2>Performance targets</h2></div></div>
+            <div class="field-grid">
+              <div class="field"><label for="peakTorque">PEAK TORQUE</label><div class="unit"><input id="peakTorque" name="peakTorque" type="number" min="0" step="any"><em>N·m</em></div></div>
+              <div class="field"><label for="continuousTorque">CONTINUOUS TORQUE</label><div class="unit"><input id="continuousTorque" name="continuousTorque" type="number" min="0" step="any"><em>N·m</em></div></div>
+              <div class="field"><label for="maxSpeed">MAX OUTPUT SPEED</label><div class="unit"><input id="maxSpeed" name="maxSpeed" type="number" min="0" step="any"><em>rpm</em></div></div>
+              <div class="field"><label for="voltage">BUS VOLTAGE</label><div class="unit"><input id="voltage" name="voltage" type="number" min="0" step="any"><em>V</em></div></div>
+              <div class="field"><label for="gearbox">GEARBOX PREFERENCE</label><select id="gearbox" name="gearbox"><option value="">Select</option><option>Direct drive</option><option>Planetary</option><option>Harmonic / strain wave</option><option>Other</option><option>Not sure yet</option></select></div>
+              <div class="field"><label for="ratio">TARGET GEAR RATIO</label><input id="ratio" name="ratio" placeholder="e.g. 9:1"></div>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-head"><div class="section-no">04</div><div><h2>Constraints</h2></div></div>
+            <div class="field-grid">
+              <div class="field"><label for="diameter">MAX OUTSIDE DIAMETER</label><div class="unit"><input id="diameter" name="diameter" type="number" min="0" step="any"><em>mm</em></div></div>
+              <div class="field"><label for="length">MAX LENGTH</label><div class="unit"><input id="length" name="length" type="number" min="0" step="any"><em>mm</em></div></div>
+              <div class="field"><label for="weight">WEIGHT LIMIT</label><div class="unit"><input id="weight" name="weight" type="number" min="0" step="any"><em>g</em></div></div>
+              <div class="field"><label for="bore">HOLLOW SHAFT BORE</label><div class="unit"><input id="bore" name="bore" type="number" min="0" step="any"><em>mm</em></div></div>
+              <div class="field full"><label for="mounting">MOUNTING PATTERN OR OUTPUT INTERFACE</label><input id="mounting" name="mounting" placeholder="Describe the mounting or output interface"></div>
+              <div class="field"><label for="communication">COMMUNICATION</label><select id="communication" name="communication"><option value="">Select</option><option>CAN / CAN-FD</option><option>PWM</option><option>UART</option><option>SPI</option><option>Other</option><option>Not sure yet</option></select></div>
+              <div class="field full"><label for="environment">ENVIRONMENT OR OTHER REQUIREMENTS</label><textarea id="environment" name="environment" placeholder="Operating environment, temperature, ingress, vibration or other requirements..."></textarea></div>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-head"><div class="section-no">05</div><div><h2>What to optimize for</h2></div></div>
+            <div class="group-title">Maximize (up to three)</div>
+            <div class="choices">
+              <label class="choice multi"><input type="checkbox" name="optimize" value="Peak torque"><span>Peak torque</span></label>
+              <label class="choice multi"><input type="checkbox" name="optimize" value="Continuous torque"><span>Continuous torque</span></label>
+              <label class="choice multi"><input type="checkbox" name="optimize" value="Weight reduction"><span>Weight reduction</span></label>
+              <label class="choice multi"><input type="checkbox" name="optimize" value="Compact size"><span>Compact size</span></label>
+              <label class="choice multi"><input type="checkbox" name="optimize" value="Efficiency"><span>Efficiency</span></label>
+              <label class="choice multi"><input type="checkbox" name="optimize" value="Backdrivability"><span>Backdrivability</span></label>
+              <label class="choice multi"><input type="checkbox" name="optimize" value="Precision"><span>Precision</span></label>
+              <label class="choice multi"><input type="checkbox" name="optimize" value="Low noise"><span>Low noise</span></label>
+              <label class="choice multi"><input type="checkbox" name="optimize" value="Cost savings"><span>Cost savings</span></label>
+              <label class="choice multi"><input type="checkbox" name="optimize" value="Speed of delivery"><span>Speed of delivery</span></label>
+            </div>
+            <p class="hint" id="optHint">Choose up to three.</p>
+            <div class="field-grid" style="margin-top:16px"><div class="field full"><label for="topPriority">IF YOU COULD ONLY HAVE ONE OF THOSE, WHICH?</label><input id="topPriority" name="topPriority" placeholder="Your single most important priority"></div></div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-head"><div class="section-no">06</div><div><h2>Quantities and sourcing</h2></div></div>
+            <div class="field-grid">
+              <div class="field"><label for="prototypeQty">PROTOTYPE QUANTITY</label><select id="prototypeQty" name="prototypeQty"><option value="">Select</option><option>1–5</option><option>6–20</option><option>21–100</option><option>More than 100</option><option>Not sure yet</option></select></div>
+              <div class="field"><label for="annualVolume">EXPECTED ANNUAL VOLUME</label><select id="annualVolume" name="annualVolume"><option value="">Select</option><option>Under 100</option><option>100–500</option><option>500–2,000</option><option>2,000–10,000</option><option>More than 10,000</option><option>Not sure yet</option></select></div>
+              <div class="field"><label for="firstUnits">WHEN DO YOU NEED FIRST UNITS?</label><select id="firstUnits" name="firstUnits"><option value="">Select</option><option>As soon as possible</option><option>Within 1–3 months</option><option>Within 3–6 months</option><option>Within 6–12 months</option><option>Exploratory / no fixed date</option></select></div>
+              <div class="field"><label for="targetPrice">TARGET UNIT PRICE</label><input id="targetPrice" name="targetPrice" placeholder="At your production volume"></div>
+            </div>
+            <div class="group-title">Sourcing requirements</div>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" name="sourcing" value="Lowest cost, any origin"><span>Lowest cost, any origin</span></label>
+              <label class="choice"><input type="checkbox" name="sourcing" value="Allied-nation components"><span>Allied-nation components</span></label>
+              <label class="choice"><input type="checkbox" name="sourcing" value="NDAA compliant"><span>NDAA compliant</span></label>
+              <label class="choice"><input type="checkbox" name="sourcing" value="US-origin materials"><span>US-origin materials</span></label>
+              <label class="choice"><input type="checkbox" name="sourcing" value="Not sure yet"><span>Not sure yet</span></label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="section-head"><div class="section-no">07</div><div><h2>About you</h2></div></div>
+            <div class="field-grid">
+              <div class="field"><label for="name">NAME *</label><input id="name" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="email">WORK EMAIL *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+              <div class="field"><label for="company">COMPANY</label><input id="company" name="company" autocomplete="organization"></div>
+              <div class="field"><label for="website">WEBSITE</label><input id="website" name="website" type="url" placeholder="https://"></div>
+              <div class="field full"><label for="anything">ANYTHING ELSE?</label><textarea id="anything" name="anything" placeholder="Any other context that would help us understand your project..."></textarea></div>
+            </div>
+            <label class="choice" style="display:block;margin-top:17px"><input type="checkbox" name="dyno" value="Interested in motor dyno testing"><span>I am also interested in motor dyno testing</span></label>
+            <p class="hint">* Only name and email are required.</p>
+            <div class="success" id="success" role="status" aria-live="polite"><h3>Thank you. Your enquiry brief is ready.</h3><p>This preview does not transmit or store submissions. Copy the brief below and share it with Sparrow Robotics, or connect a business email / CRM endpoint before launch.</p><button class="btn" type="button" id="copyBrief">COPY BRIEF ↗</button> <button class="btn secondary" type="button" id="downloadBrief">DOWNLOAD BRIEF ↓</button></div>
+          </section>
+          <div class="submit-wrap"><p>Only name and work email are required. Leave any unknown technical details blank and we can discuss them with you.</p><button class="btn" type="submit">PREPARE ENQUIRY FOR SPARROW ROBOTICS <span>↗</span></button></div>
+        </form>
+      </main>
+
+    </div>
+    <footer class="footer"><a href="index.html">← SPARROW ROBOTICS</a><span>ENGINEERING STARTS WITH THE APPLICATION</span><span>© 2026 SPARROW ROBOTICS</span></footer>
+  </div>
+<script>
+(() => {
+  const form = document.getElementById('configForm');
+  const $ = id => document.getElementById(id);
+  const values = name => [...form.querySelectorAll(`[name="${name}"]`)].filter(el => el.type !== 'checkbox' && el.type !== 'radio').map(el => el.value.trim()).filter(Boolean).join(', ');
+  const selected = name => [...form.querySelectorAll(`[name="${name}"]:checked`)].map(el => el.value);
+  const optChecks = [...form.querySelectorAll('[name="optimize"]')];
+  optChecks.forEach(el => el.addEventListener('change', () => {
+    const picked = selected('optimize');
+    if (picked.length > 3) {
+      el.checked = false;
+      $('optHint').textContent = 'Please select no more than three priorities.';
+    } else {
+      $('optHint').textContent = `${picked.length} of 3 selected.`;
+    }
+  }));
+  function buildBrief(){
+    const map = [
+      ['Robot type', selected('robotType').join(', ')],['What you need from us', selected('need').join(', ')],['Joint or function',values('joint')],
+      ['Actuator or motor used today',values('current')],['What would you change about it',values('change')],['What is holding you back',selected('barrier').join(', ')],
+      ['Peak torque (N·m)',values('peakTorque')],['Continuous torque (N·m)',values('continuousTorque')],['Max output speed (rpm)',values('maxSpeed')],['Bus voltage (V)',values('voltage')],['Gearbox preference',values('gearbox')],['Target gear ratio',values('ratio')],
+      ['Max outside diameter (mm)',values('diameter')],['Max length (mm)',values('length')],['Weight limit (g)',values('weight')],['Hollow shaft bore (mm)',values('bore')],['Mounting pattern / output interface',values('mounting')],['Communication',values('communication')],['Environment or other requirements',values('environment')],
+      ['Optimize for',selected('optimize').join(', ')],['Single most important priority',values('topPriority')],['Prototype quantity',values('prototypeQty')],['Expected annual volume',values('annualVolume')],['When first units are needed',values('firstUnits')],['Target unit price',values('targetPrice')],['Sourcing requirements',selected('sourcing').join(', ')],
+      ['Name',values('name')],['Work email',values('email')],['Company',values('company')],['Website',values('website')],['Anything else',values('anything')],['Motor dyno interest',selected('dyno').join(', ')]
+    ];
+    return ['SPARROW ROBOTICS — PROJECT CONFIGURATION','',...map.filter(([,v])=>v).map(([k,v])=>`${k}: ${v}`),'','This is an initial requirements brief. All targets are subject to engineering review.'].join('\n');
+  }
+  let currentBrief = '';
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    currentBrief = buildBrief();
+    $('success').classList.add('show');
+    $('success').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  $('copyBrief').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(currentBrief); $('copyBrief').textContent='COPIED ✓'; }
+    catch { const ta=document.createElement('textarea');ta.value=currentBrief;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();$('copyBrief').textContent='COPIED ✓'; }
+  });
+  $('downloadBrief').addEventListener('click', () => {
+    const blob = new Blob([currentBrief], {type:'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob); const a=document.createElement('a');a.href=url;a.download='sparrow-robotics-enquiry.txt';a.click();URL.revokeObjectURL(url);
+  });
+})();
+</script>
+</body>
+</html>
