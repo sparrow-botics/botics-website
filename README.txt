@@ -18,3 +18,6 @@ Important:
 The RobStride product pages were not readable by the page fetch, so product details are based on indexed RobStride product information. Manufacturer source links are included on each page.
 The RobStride site's exact font family could not be verified from its publicly readable page source. This build uses Inter as a close, modern sans-serif approximation and does not copy a potentially licensed font file.
 The product pages are reference listings from the original manufacturers, not claims that Sparrow currently manufactures, stocks, or sells those products.
+
+
+Recent refinement: homepage copy and repeated micro-labels have been reduced for a cleaner editorial hierarchy. Team credibility line added: academic backgrounds from IIMs and NITs. Configurator fields and labels are preserved.

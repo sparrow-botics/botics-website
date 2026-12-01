@@ -17,11 +17,15 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 48px));m
 .table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.table td{padding:13px 16px;border-bottom:1px solid var(--line);font-size:13px}.table td:first-child{color:var(--muted);width:45%}.table tr:last-child td{border:0}
 .note{background:#EBF0EC;border-radius:14px;padding:20px;color:#40564c;font-size:12px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.footer{padding:32px 0 42px;border-top:1px solid var(--line);margin-top:55px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:20px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:42px}.navlinks{display:none}.spec-grid{grid-template-columns:1fr 1fr}.footer{flex-direction:column}.wrap{width:calc(100% - 32px)}}
-</style></head><body><div class="wrap"><header class="header"><a class="brand" href="index.html"><span class="brandmark">S</span><span>SPARROW<small>ROBOTICS</small></span></a><nav class="navlinks"><a href="index.html#engineering">ENGINEERING</a><a href="index.html#applications">APPLICATIONS</a><a href="products.html">PRODUCTS</a><a href="configurator.html">CONFIGURATOR</a></nav><a class="nav-cta" href="configurator.html">CONTACT ↗</a></header><main><section class="hero"><div><div class="eyebrow">MOTION HARDWARE / PRODUCT INDEX</div><h1>Components for<br>machines in motion.</h1><p class="lead">A curated reference catalogue of propulsion motors and integrated actuators relevant to the platforms Sparrow is exploring.</p></div><div class="hero-art"><img src="assets/engineering-exploded.png" alt="Exploded electric motor assembly"></div></section><section class="section"><div class="section-no">01 / PRODUCT SELECTION</div><h2>Explore the range.</h2><p class="lead" style="font-size:13px;margin-bottom:26px">Product details and specifications are attributed to their respective manufacturers. These listings are reference products, not a statement that Sparrow manufactures or currently stocks them.</p><div class="spec-grid">
+
+:root{--paper:#FAF8F5;--ink:#1A1D1A;--muted:#575B57;--line:#E6E1D6;--orange:#E05A2B;--sage:#2C423B}
+.brand small{display:none}.navlinks{font-size:11px;letter-spacing:.08em}.nav-cta,.btn{font-size:11px;letter-spacing:.07em}
+.eyebrow,.section-no,.spec small{font-size:11px;letter-spacing:.08em}.lead{font-size:17px;line-height:1.65}.spec{border-radius:18px;padding:24px}.spec p{font-size:14px!important;line-height:1.6;min-height:44px!important}.spec small{font-size:11px}.spec strong{font-size:22px}.hero-art{border-radius:18px}.note{font-size:13px;line-height:1.6}
+</style></head><body><div class="wrap"><header class="header"><a class="brand" href="index.html"><span class="brandmark">S</span><span>SPARROW<small>ROBOTICS</small></span></a><nav class="navlinks"><a href="index.html#engineering">ENGINEERING</a><a href="index.html#applications">APPLICATIONS</a><a href="products.html">PRODUCTS</a><a href="configurator.html">CONFIGURATOR</a></nav><a class="nav-cta" href="configurator.html">CONTACT ↗</a></header><main><section class="hero"><div><div class="eyebrow">MOTION HARDWARE / PRODUCT INDEX</div><h1>Components for<br>machines in motion.</h1><p class="lead">Selected motors and actuators for reference.</p></div><div class="hero-art"><img src="assets/engineering-exploded.png" alt="Exploded electric motor assembly"></div></section><section class="section"><div class="section-no">01 / PRODUCT SELECTION</div><h2>Explore the range.</h2><p class="lead" style="font-size:13px;margin-bottom:26px">These are manufacturer products shown for reference. Sparrow does not claim to manufacture or stock them.</p><div class="spec-grid">
     <article class="spec">
       <small>FPV / AERIAL PROPULSION</small>
       <h2 style="font-size:23px;margin:12px 0 6px">QPT 3115 KV900</h2>
-      <p style="color:#575B57;font-size:12px;min-height:58px">A 10-inch brushless FPV motor positioned for versatile multirotor propulsion, from entry-level builds to professional applications.</p>
+      <p style="color:#575B57;font-size:12px;min-height:58px">Brushless FPV motor for multirotor propulsion.</p>
       <div style="display:flex;gap:18px;flex-wrap:wrap;margin:15px 0">
         <span><small>KV</small><strong style="font-size:18px">900 KV</strong></span><span><small>MAX THRUST</small><strong style="font-size:18px">4,200 g</strong></span>
       </div>
@@ -30,7 +34,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 48px));m
     <article class="spec">
       <small>HEAVY-LIFT / UAV PROPULSION</small>
       <h2 style="font-size:23px;margin:12px 0 6px">QPT 4720 KV380</h2>
-      <p style="color:#575B57;font-size:12px;min-height:58px">A large-scale multirotor motor intended for heavy-lift drones and industrial aircraft, with a stated 6S–12S operating range.</p>
+      <p style="color:#575B57;font-size:12px;min-height:58px">High-power motor for heavy-lift UAV platforms.</p>
       <div style="display:flex;gap:18px;flex-wrap:wrap;margin:15px 0">
         <span><small>KV</small><strong style="font-size:18px">380 KV</strong></span><span><small>MAX THRUST</small><strong style="font-size:18px">8 kg</strong></span>
       </div>
@@ -39,7 +43,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 48px));m
     <article class="spec">
       <small>INTEGRATED QDD ACTUATOR</small>
       <h2 style="font-size:23px;margin:12px 0 6px">RobStride 01</h2>
-      <p style="color:#575B57;font-size:12px;min-height:58px">A compact integrated quasi-direct-drive actuator combining motor, planetary reducer, driver and magnetic encoder.</p>
+      <p style="color:#575B57;font-size:12px;min-height:58px">Integrated actuator with motor, reducer, driver and encoder.</p>
       <div style="display:flex;gap:18px;flex-wrap:wrap;margin:15px 0">
         <span><small>PEAK TORQUE</small><strong style="font-size:18px">17 N·m</strong></span><span><small>REDUCTION</small><strong style="font-size:18px">7.75:1</strong></span>
       </div>
@@ -48,7 +52,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 48px));m
     <article class="spec">
       <small>HEAVY FPV / AERIAL PROPULSION</small>
       <h2 style="font-size:23px;margin:12px 0 6px">QPT 4214 KV450</h2>
-      <p style="color:#575B57;font-size:12px;min-height:58px">A brushless FPV motor presented for high-thrust applications and heavier payloads in commercial aerial platforms.</p>
+      <p style="color:#575B57;font-size:12px;min-height:58px">Brushless motor for high-thrust aerial platforms.</p>
       <div style="display:flex;gap:18px;flex-wrap:wrap;margin:15px 0">
         <span><small>KV</small><strong style="font-size:18px">450 KV</strong></span><span><small>MAX THRUST</small><strong style="font-size:18px">3,565 g</strong></span>
       </div>
@@ -57,9 +61,9 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 48px));m
     <article class="spec">
       <small>DEVELOPER / EDUCATION ACTUATOR</small>
       <h2 style="font-size:23px;margin:12px 0 6px">EduLite 05</h2>
-      <p style="color:#575B57;font-size:12px;min-height:58px">A compact integrated QDD actuator designed for developers and educational users, with motor, reducer and driver combined in one unit.</p>
+      <p style="color:#575B57;font-size:12px;min-height:58px">Compact integrated actuator for development and education.</p>
       <div style="display:flex;gap:18px;flex-wrap:wrap;margin:15px 0">
         <span><small>PEAK TORQUE</small><strong style="font-size:18px">6 N·m</strong></span><span><small>REDUCTION</small><strong style="font-size:18px">9:1</strong></span>
       </div>
       <div class="actions"><a class="btn" href="products/edulite-05.html">VIEW PRODUCT ↗</a><a class="btn outline" href="https://robstride.com/products/eduLite05" target="_blank" rel="noopener">SOURCE ↗</a></div>
-    </article></div></section><div class="note" style="margin-top:24px">Sparrow Robotics is currently at the CAD and prototype development stage. Manufacturer product specifications and availability may change. Contact the original manufacturer for current quotations, documentation and supply.</div></main><footer class="footer"><a href="index.html">← SPARROW ROBOTICS</a><span>© 2026 SPARROW ROBOTICS · INDIA</span></footer></div></body></html>
+    </article></div></section><div class="note" style="margin-top:24px">Sparrow Robotics is in the CAD and prototype development stage. Confirm current specifications and availability with each manufacturer.</div></main><footer class="footer"><a href="index.html">← SPARROW ROBOTICS</a><span>© 2026 SPARROW ROBOTICS · INDIA</span></footer></div></body></html>
