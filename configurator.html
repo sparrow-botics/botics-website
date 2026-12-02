@@ -114,6 +114,7 @@ input,select,textarea{font-family:Inter,system-ui,sans-serif}
     <div class="form-layout">
       <main class="form-shell">
         <form id="configForm">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px;width:1px;height:1px">
           <section class="form-section">
             <div class="section-head"><div class="section-no">01</div><div><h2>What you are building</h2></div></div>
             <div class="group-title">Type of robot</div>
@@ -234,14 +235,14 @@ input,select,textarea{font-family:Inter,system-ui,sans-serif}
             </div>
             <label class="choice" style="display:block;margin-top:17px"><input type="checkbox" name="dyno" value="Interested in motor dyno testing"><span>I am also interested in motor dyno testing</span></label>
             <p class="hint">* Only name and email are required.</p>
-            <div class="success" id="success" role="status" aria-live="polite"><h3>Thank you. Your enquiry brief is ready.</h3><p>This preview does not transmit or store submissions. Copy the brief below and share it with Sparrow Robotics, or connect a business email / CRM endpoint before launch.</p><button class="btn" type="button" id="copyBrief">COPY BRIEF ↗</button> <button class="btn secondary" type="button" id="downloadBrief">DOWNLOAD BRIEF ↓</button></div>
+            <div class="success" id="success" role="status" aria-live="polite"><h3>Thank you. Your enquiry brief is ready.</h3><p>Your configuration brief has been sent to Sparrow Robotics. Our team can review your requirements and follow up using the details provided.</p><button class="btn" type="button" id="copyBrief">COPY BRIEF ↗</button> <button class="btn secondary" type="button" id="downloadBrief">DOWNLOAD BRIEF ↓</button></div>
           </section>
-          <div class="submit-wrap"><p>Only name and work email are required. Leave any unknown technical details blank and we can discuss them with you.</p><button class="btn" type="submit">PREPARE ENQUIRY FOR SPARROW ROBOTICS <span>↗</span></button></div>
+          <div class="submit-wrap"><p>Only name and work email are required. Leave any unknown technical details blank and we can discuss them with you.</p><p>Configuration enquiries are sent to <a href="mailto:hello@sparrowbotics.com" style="color:#E05A2B">hello@sparrowbotics.com</a> · Office: Sector 21, Gurugram, Haryana 122016, India.</p><button class="btn" type="submit">PREPARE ENQUIRY FOR SPARROW ROBOTICS <span>↗</span></button></div>
         </form>
       </main>
 
     </div>
-    <footer class="footer"><a href="index.html">← SPARROW ROBOTICS</a><span>ENGINEERING STARTS WITH THE APPLICATION</span><span>© 2026 SPARROW ROBOTICS</span></footer>
+    <footer class="footer"><a href="index.html">← SPARROW ROBOTICS</a><a href="contact.html">CONTACT US ↗</a><span>ENGINEERING STARTS WITH THE APPLICATION</span><span>© 2026 SPARROW ROBOTICS</span></footer>
   </div>
 <script>
 (() => {
@@ -271,12 +272,33 @@ input,select,textarea{font-family:Inter,system-ui,sans-serif}
     return ['SPARROW ROBOTICS — PROJECT CONFIGURATION','',...map.filter(([,v])=>v).map(([k,v])=>`${k}: ${v}`),'','This is an initial requirements brief. All targets are subject to engineering review.'].join('\n');
   }
   let currentBrief = '';
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
     currentBrief = buildBrief();
-    $('success').classList.add('show');
-    $('success').scrollIntoView({behavior:'smooth',block:'center'});
+    const submitButton = form.querySelector('button[type=submit]');
+    const originalLabel = submitButton.innerHTML;
+    submitButton.disabled = true;
+    submitButton.textContent = 'SENDING CONFIGURATION…';
+    const payload = new FormData(form);
+    payload.append('Project brief', currentBrief);
+    payload.append('_subject', 'New engineering configuration — Sparrow Robotics');
+    payload.append('_template', 'table');
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/hello@sparrowbotics.com', {
+        method: 'POST', headers: { 'Accept': 'application/json' }, body: payload
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== 'true' && result.success !== true) throw new Error(result.message || 'Email delivery could not be confirmed.');
+      $('success').classList.add('show');
+      $('success').scrollIntoView({behavior:'smooth',block:'center'});
+    } catch (error) {
+      $('success').querySelector('p').textContent = 'We could not send this automatically. Your brief is still available to copy or download; please email it to hello@sparrowbotics.com.';
+      $('success').classList.add('show');
+    } finally {
+      submitButton.disabled = false;
+      submitButton.innerHTML = originalLabel;
+    }
   });
   $('copyBrief').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(currentBrief); $('copyBrief').textContent='COPIED ✓'; }

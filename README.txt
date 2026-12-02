@@ -5,6 +5,12 @@ Open index.html locally to preview the homepage.
 Open products.html for the five-product reference catalogue.
 Individual product pages are in /products/.
 Open configurator.html for the engineering configurator.
+Open contact.html for office address and general enquiries.
+
+Contact email: hello@sparrowbotics.com
+Office: Sector 21, Gurugram, Haryana 122016, India
+
+Contact and configuration forms use FormSubmit (https://formsubmit.co/) to deliver submissions to the site inbox. On the first submission, FormSubmit may send an activation email to hello@sparrowbotics.com. Open that email and activate the endpoint before relying on live delivery. A live server and internet connection are required; opening the HTML files locally may restrict form requests.
 
 Changes in this update:
 - Moved Engineering Approach into the first content section after the hero and relabelled it 01.
