@@ -31,9 +31,9 @@
       <a href="index.html#engineering">Engineering</a>
       <a href="index.html#applications">Applications</a>
       <a href="products.html">Products</a>
+      <a href="mission.html">Mission</a>
       <a href="configurator.html">Configurator</a>
       <a href="contact.html">Contact</a>
-      <a href="index.html#company">Vision</a>
     </nav>
     <div class="header-actions">
       <a class="btn sm" href="configurator.html">Start a Configuration ↗</a>
@@ -45,48 +45,39 @@
       <a href="index.html#engineering">Engineering</a>
       <a href="index.html#applications">Applications</a>
       <a href="products.html">Products</a>
+      <a href="mission.html">Mission</a>
       <a href="configurator.html">Configurator</a>
       <a href="contact.html">Contact</a>
-      <a href="index.html#company">Our Vision</a>
       <a class="btn" href="configurator.html">Start a Configuration ↗</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <!-- WIDESCREEN 12-STAGE HORIZONTAL 3D WEBGL HERO -->
+  <!-- Interactive 3D Horizontal Actuator Hero -->
   <section class="hero-section">
     <div class="wrap">
-      <div class="hero-stage-shell" id="actuator-stage" aria-label="Interactive 3D horizontal robotic actuator assembly">
-        <div class="stage-hud-top">
-          <div class="stage-badge">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>SPARROW / 12-STAGE ACTUATION ARCHITECTURE</span>
-          </div>
-          <div class="stage-phase-readout" id="stage-phase-readout">INITIALIZING 3D STAGE</div>
-        </div>
-
+      <div class="hero-stage-shell" id="actuator-stage" aria-label="Interactive 3D robotic actuator">
         <div class="hero-canvas-wrap" id="hero-canvas-wrap"></div>
 
         <div class="stage-fallback" id="stage-fallback">
-          <img src="assets/engineering-exploded.png" alt="Exploded Sparrow Robotics actuator concept">
-          <p>3D WebGL stage requires a local server (e.g. VS Code Live Server) and WebGL support. Showing exploded hardware reference view.</p>
+          <img src="assets/engineering-exploded.png" alt="Sparrow Robotics actuator assembly">
         </div>
 
         <div class="stage-hud-bottom">
           <div class="stage-part-tabs" role="group" aria-label="Focus actuator subsystem">
-            <button type="button" class="stage-tab active" data-part="assembly">01 <span>ASSEMBLY</span></button>
-            <button type="button" class="stage-tab" data-part="motor">02 <span>MOTOR</span></button>
-            <button type="button" class="stage-tab" data-part="gearbox">03 <span>GEARBOX</span></button>
-            <button type="button" class="stage-tab" data-part="output">04 <span>OUTPUT</span></button>
+            <button type="button" class="stage-tab active" data-part="assembly"><span>Assembly</span></button>
+            <button type="button" class="stage-tab" data-part="motor"><span>Motor</span></button>
+            <button type="button" class="stage-tab" data-part="gearbox"><span>Gearbox</span></button>
+            <button type="button" class="stage-tab" data-part="output"><span>Output</span></button>
           </div>
 
           <div class="stage-studio-bar" role="group" aria-label="3D view controls">
-            <button type="button" class="studio-btn" id="btn-replay">↻ REPLAY</button>
-            <button type="button" class="studio-btn" id="btn-toggle-explode">EXPLODE</button>
+            <button type="button" class="studio-btn" id="btn-replay">↻ Replay</button>
+            <button type="button" class="studio-btn" id="btn-toggle-explode">Explode</button>
             <div class="slider-group">
-              <label for="explode-slider">SEPARATION</label>
-              <input type="range" id="explode-slider" min="0" max="100" value="0" aria-label="Manual horizontal explode slider">
+              <label for="explode-slider">Separation</label>
+              <input type="range" id="explode-slider" min="0" max="100" value="0" aria-label="Adjust actuator separation">
             </div>
           </div>
         </div>
@@ -94,81 +85,67 @@
 
       <div class="hero-editorial">
         <div>
-          <div class="eyebrow">ELECTRIC MOTION / INDIA</div>
           <h1>Motion for <em>what’s next.</em></h1>
         </div>
         <div class="hero-subblock">
-          <p class="hero-lead">We are developing electric motors and integrated motion systems engineered around torque density, precision, and mechanical intelligence for aerial and robotic platforms.</p>
+          <p class="hero-lead">We engineer precision electric motors and integrated actuation systems built for torque density, reliability, and control across aerial and robotic platforms.</p>
           <div class="hero-actions">
-            <a class="btn" href="#applications">Explore the Vision <span>↗</span></a>
+            <a class="btn" href="mission.html">Explore Our Mission <span>↗</span></a>
             <a class="btn secondary" href="configurator.html">Configure a Requirement <span>↗</span></a>
           </div>
         </div>
       </div>
-
-      <div class="hero-telemetry">
-        <span><strong>DRAG TO ORBIT</strong> · SILENT 9S AUTO-REVEAL · 12 COAXIAL SUB-ASSEMBLIES</span>
-        <span>SECTOR 21 · GURUGRAM · CAD &amp; PROTOTYPE STAGE</span>
-      </div>
     </div>
   </section>
 
-  <!-- TEAM CREDENTIAL STRIP -->
+  <!-- Team Strip -->
   <div class="team-strip">
     <div class="wrap team-strip-inner">
       <div class="team-strip-left">
-        <span class="tag">OUR TEAM</span>
-        <strong>Academic backgrounds from IIMs and NITs.</strong>
+        <strong>Engineered by a team with backgrounds from IIMs and NITs.</strong>
       </div>
-      <span class="team-strip-meta">FIRST-PRINCIPLES ELECTROMAGNETICS &amp; PRECISION MECHANICS</span>
     </div>
   </div>
 
-  <!-- 01 / ENGINEERING APPROACH & INTERACTIVE CAD ANATOMY -->
+  <!-- Engineering Approach -->
   <section class="section" id="engineering">
     <div class="wrap engineering-grid">
       <div class="cad-card reveal" id="cad-card" data-view="blueprint">
         <div class="cad-toolbar">
-          <span class="mono" style="font-size:10px;color:var(--sage)">COAXIAL CROSS-SECTION / REV 0.4</span>
           <div class="cad-mode-pills" role="group" aria-label="Toggle engineering visual mode">
-            <button type="button" class="cad-mode-btn active" data-mode="blueprint">CAD SCHEMATIC</button>
-            <button type="button" class="cad-mode-btn" data-mode="render">EXPLODED RENDER</button>
+            <button type="button" class="cad-mode-btn active" data-mode="blueprint">Schematic</button>
+            <button type="button" class="cad-mode-btn" data-mode="render">Exploded View</button>
           </div>
         </div>
 
         <div class="cad-viewport">
           <div class="cad-svg-wrap" style="width:100%">
-            <svg viewBox="0 0 560 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Actuator engineering schematic">
-              <!-- Centerline -->
+            <svg viewBox="0 0 560 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Actuator cross-section schematic">
               <line x1="20" y1="110" x2="540" y2="110" stroke="#C9A97E" stroke-width="1" stroke-dasharray="6 4"/>
-              <!-- Encoder Group -->
               <g data-cad-group="encoder" style="transition:opacity .25s">
                 <rect x="48" y="64" width="26" height="92" rx="4" fill="#E4EAE5" stroke="#2C423B" stroke-width="1.5"/>
                 <rect x="82" y="72" width="14" height="76" rx="2" fill="#FCF0EA" stroke="#E05A2B" stroke-width="1.5"/>
-                <text x="50" y="48" fill="#2C423B" font-family="DM Mono, monospace" font-size="9">01 ENCODER</text>
+                <text x="50" y="48" fill="#2C423B" font-family="Inter, sans-serif" font-size="10" font-weight="600">Encoder</text>
               </g>
-              <!-- Motor Stator & Rotor Group -->
               <g data-cad-group="motor" style="transition:opacity .25s">
                 <rect x="112" y="42" width="150" height="136" rx="8" fill="#F2EFE9" stroke="#2C423B" stroke-width="1.6"/>
                 <rect x="128" y="54" width="118" height="24" rx="3" fill="#E05A2B" fill-opacity="0.22" stroke="#E05A2B" stroke-width="1.4"/>
                 <rect x="128" y="142" width="118" height="24" rx="3" fill="#E05A2B" fill-opacity="0.22" stroke="#E05A2B" stroke-width="1.4"/>
                 <rect x="142" y="88" width="90" height="44" rx="4" fill="#FFFFFF" stroke="#2C423B" stroke-width="1.4"/>
-                <text x="142" y="30" fill="#E05A2B" font-family="DM Mono, monospace" font-size="9">02 12-COIL STATOR &amp; ROTOR</text>
+                <text x="150" y="30" fill="#E05A2B" font-family="Inter, sans-serif" font-size="10" font-weight="600">Stator &amp; Rotor</text>
               </g>
-              <!-- Planetary Gearbox Group -->
               <g data-cad-group="gearbox" style="transition:opacity .25s">
                 <rect x="278" y="50" width="118" height="120" rx="6" fill="#E4EAE5" stroke="#2C423B" stroke-width="1.5"/>
                 <circle cx="337" cy="82" r="18" fill="#FFFFFF" stroke="#2C423B" stroke-width="1.4"/>
                 <circle cx="337" cy="138" r="18" fill="#FFFFFF" stroke="#2C423B" stroke-width="1.4"/>
                 <rect x="304" y="102" width="66" height="16" rx="2" fill="#C9A97E" fill-opacity="0.45" stroke="#2C423B" stroke-width="1.2"/>
-                <text x="292" y="36" fill="#2C423B" font-family="DM Mono, monospace" font-size="9">03 PLANETARY STAGE</text>
+                <text x="296" y="36" fill="#2C423B" font-family="Inter, sans-serif" font-size="10" font-weight="600">Planetary Stage</text>
               </g>
-              <!-- Output Flange & Shaft Group -->
               <g data-cad-group="output" style="transition:opacity .25s">
                 <rect x="412" y="58" width="32" height="104" rx="4" fill="#C9A97E" fill-opacity="0.35" stroke="#2C423B" stroke-width="1.5"/>
                 <rect x="444" y="92" width="76" height="36" rx="4" fill="#FFFFFF" stroke="#2C423B" stroke-width="1.6"/>
                 <rect x="466" y="92" width="38" height="7" fill="#E05A2B"/>
-                <text x="414" y="44" fill="#2C423B" font-family="DM Mono, monospace" font-size="9">04 OUTPUT SHAFT</text>
+                <text x="420" y="44" fill="#2C423B" font-family="Inter, sans-serif" font-size="10" font-weight="600">Output Shaft</text>
               </g>
             </svg>
           </div>
@@ -177,58 +154,51 @@
 
         <div class="cad-subsystems" role="group" aria-label="Select subsystem details">
           <button type="button" class="cad-sub-btn active" data-sub="motor">
-            <small>SUBSYSTEM 01</small>
-            <strong>12-Coil Stator &amp; Rotor</strong>
+            <strong>Stator &amp; Rotor</strong>
           </button>
           <button type="button" class="cad-sub-btn" data-sub="gearbox">
-            <small>SUBSYSTEM 02</small>
             <strong>Planetary Reduction</strong>
           </button>
           <button type="button" class="cad-sub-btn" data-sub="encoder">
-            <small>SUBSYSTEM 03</small>
-            <strong>Feedback &amp; FOC Control</strong>
+            <strong>Feedback &amp; Control</strong>
           </button>
           <button type="button" class="cad-sub-btn" data-sub="output">
-            <small>SUBSYSTEM 04</small>
             <strong>Cross-Roller &amp; Output</strong>
           </button>
         </div>
 
         <div class="cad-detail-bar">
           <p id="cad-detail-text">High slot-fill 12-coil stator paired with segmented N52SH rotor magnets for high torque density and crisp thermal conduction.</p>
-          <button type="button" class="btn sm dark" id="cad-inspect-3d">Inspect in 3D Hero ↑</button>
+          <button type="button" class="btn sm dark" id="cad-inspect-3d">Inspect in 3D ↑</button>
         </div>
       </div>
 
       <div class="engineering-copy reveal">
-        <div class="section-no">01 / ENGINEERING APPROACH</div>
-        <h2>From first principles to first prototypes.</h2>
-        <p>Our work begins with application-led design, electromagnetic &amp; mechanical CAD refinement, and disciplined prototype validation — shaping each joint around real torque, thermal, and packaging budgets.</p>
+        <h2>Engineered from first principles.</h2>
+        <p>Every actuator begins with application-led electromagnetic and mechanical design — shaping each joint around real torque, thermal, and packaging budgets.</p>
         <div class="spec-list">
-          <div class="spec-row"><span>Motor architecture &amp; CAD</span><span>In development ↗</span></div>
-          <div class="spec-row"><span>Electromagnetic &amp; mechanical design</span><span>Design exploration ↗</span></div>
-          <div class="spec-row"><span>Controller &amp; FOC integration</span><span>Roadmap ↗</span></div>
-          <div class="spec-row"><span>Prototype dyno testing &amp; validation</span><span>Planned capability ↗</span></div>
+          <div class="spec-row"><span>Motor architecture</span><span>High slot-fill radial flux</span></div>
+          <div class="spec-row"><span>Mechanical transmission</span><span>Coaxial planetary gearing</span></div>
+          <div class="spec-row"><span>Drive &amp; sensing</span><span>Integrated FOC &amp; encoders</span></div>
+          <div class="spec-row"><span>Testing &amp; validation</span><span>Dynamometer characterization</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 02 / APPLICATION LANDSCAPE (CLICKABLE DEEP LINKS) -->
+  <!-- Applications -->
   <section class="section applications-section" id="applications">
     <div class="wrap">
       <div class="section-head reveal">
         <div>
-          <div class="section-no">02 / APPLICATION LANDSCAPE</div>
           <h2>Robotics can go<br>wherever motion matters.</h2>
         </div>
-        <p class="section-intro">We see opportunities across six areas of robotics and automation. Select any domain to pre-fill the engineering configurator.</p>
+        <p class="section-intro">Designed for demanding platforms across six core domains. Select any application to configure your actuation requirements.</p>
       </div>
 
       <div class="application-grid">
         <a class="app-card reveal" href="configurator.html?robot=Drone+or+UAV&amp;need=Drone+motor">
           <div class="app-art">
-            <span class="app-tag">UAV PROPULSION</span>
             <img src="assets/application-aerial.jpg" alt="Aerial drone propulsion platform" loading="lazy">
           </div>
           <div class="app-content">
@@ -242,7 +212,6 @@
 
         <a class="app-card reveal" href="configurator.html?robot=Quadruped&amp;need=Rotary+actuator+(motor,+gearbox,+driver)">
           <div class="app-art">
-            <span class="app-tag">LEGGED MOBILITY</span>
             <img src="assets/application-quadruped.jpg" alt="Quadruped robot mobility platform" loading="lazy">
           </div>
           <div class="app-content">
@@ -256,7 +225,6 @@
 
         <a class="app-card reveal" href="configurator.html?robot=Mobile+robot&amp;need=Rotary+actuator+(motor,+gearbox,+driver)">
           <div class="app-art">
-            <span class="app-tag">HEAVY DUTY</span>
             <img src="assets/application-construction.jpg" alt="Robotic construction equipment" loading="lazy">
           </div>
           <div class="app-content">
@@ -270,7 +238,6 @@
 
         <a class="app-card reveal" href="configurator.html?robot=Something+else&amp;need=Rotary+actuator+(motor,+gearbox,+driver)">
           <div class="app-art">
-            <span class="app-tag">SUBSEA SYSTEMS</span>
             <img src="assets/application-underwater.jpg" alt="Underwater exploration robot" loading="lazy">
           </div>
           <div class="app-content">
@@ -284,7 +251,6 @@
 
         <a class="app-card reveal" href="configurator.html?robot=Arm+or+manipulator&amp;need=Rotary+actuator+(motor,+gearbox,+driver)">
           <div class="app-art">
-            <span class="app-tag">FACTORY &amp; AMR</span>
             <img src="assets/application-industrial.jpg" alt="Industrial autonomous mobile manipulator" loading="lazy">
           </div>
           <div class="app-content">
@@ -298,7 +264,6 @@
 
         <a class="app-card reveal" href="configurator.html?robot=Mobile+robot&amp;need=Rotary+actuator+(motor,+gearbox,+driver)">
           <div class="app-art">
-            <span class="app-tag">AUTONOMOUS UGV</span>
             <img src="assets/application-defence.jpg" alt="Unmanned ground defence platform" loading="lazy">
           </div>
           <div class="app-content">
@@ -313,38 +278,35 @@
     </div>
   </section>
 
-  <!-- 03 / ACTUATORS & FOCUS -->
+  <!-- Product Focus -->
   <section class="section" id="products">
     <div class="wrap">
       <div class="section-head reveal">
         <div>
-          <div class="section-no">03 / ACTUATORS &amp; PROPULSION</div>
-          <h2>A focused beginning.<br>Built to evolve.</h2>
+          <h2>A focused lineup.<br>Built to evolve.</h2>
         </div>
-        <p class="section-intro">Our first focus is drone motors, with custom robotic actuation as the next step. Explore our <a href="products.html" style="color:var(--accent);text-decoration:underline">Sparrow SR-Series hardware catalogue</a>.</p>
+        <p class="section-intro">From high-thrust drone propulsion to integrated robotic joints. Explore the full <a href="products.html" style="color:var(--accent);text-decoration:underline">Sparrow SR-Series catalogue</a>.</p>
       </div>
 
       <div class="focus-grid">
         <a class="focus-card featured reveal" href="configurator.html?robot=Drone+or+UAV&amp;need=Drone+motor">
           <div>
-            <span class="micro" style="color:#EFA882">STAGE 01 — ACTIVE FOCUS</span>
             <h3>Drone motors</h3>
             <p>Brushless propulsion motors developed around aircraft payload, endurance, and mission thermal envelopes.</p>
           </div>
           <div class="focus-bottom">
-            <span class="focus-index">01 — CONFIGURE PROPULSION</span>
+            <span class="focus-index">Configure propulsion</span>
             <span class="focus-circle" aria-hidden="true">↗</span>
           </div>
         </a>
 
         <a class="focus-card reveal" href="configurator.html?need=Rotary+actuator+(motor,+gearbox,+driver)">
           <div>
-            <span class="micro" style="color:var(--accent)">STAGE 02 — NEXT HORIZON</span>
             <h3>Custom actuators</h3>
             <p>Integrated motor, planetary reduction, encoder, and driver modules shaped around force, speed, and joint geometry.</p>
           </div>
           <div class="focus-bottom">
-            <span class="focus-index">02 — CONFIGURE ACTUATOR</span>
+            <span class="focus-index">Configure actuator</span>
             <span class="focus-circle" aria-hidden="true">◎</span>
           </div>
         </a>
@@ -352,62 +314,48 @@
     </div>
   </section>
 
-  <!-- 04 / OUR POINT OF VIEW -->
-  <section class="manifesto" id="company">
-    <div class="wrap manifesto-grid">
-      <div class="section-no reveal">04 / OUR POINT OF VIEW</div>
-      <div class="reveal">
-        <h2>One technology. Precision begins at the joint.</h2>
-        <p>We aim to build the electric motion foundations for more capable machines — across air, land, and sea — starting with honest engineering, transparent benchmarks, and application-first design.</p>
+  <!-- Mission Highlight -->
+  <section class="manifesto" id="mission">
+    <div class="wrap manifesto-grid reveal">
+      <h2>One technology. Precision begins at the joint.</h2>
+      <p>Our mission is to build the electric motion foundations for more capable machines — across air, land, and sea — driven by disciplined engineering and application-first design.</p>
+      <div style="margin-top:28px">
+        <a class="btn dark" href="mission.html">Read Our Mission <span>↗</span></a>
       </div>
     </div>
   </section>
 
-  <!-- 05 / THE ROAD AHEAD -->
+  <!-- Roadmap / Capabilities -->
   <section class="section" id="roadmap">
     <div class="wrap">
-      <div class="section-no reveal">05 / THE ROAD AHEAD</div>
       <div class="section-head reveal">
         <h2>Start with focus.<br>Grow with evidence.</h2>
-        <p class="section-intro">We are progressing from CAD design towards working prototypes, one validated capability at a time.</p>
+        <p class="section-intro">Building reliable electric motion capabilities step by step across propulsion, actuation, and full robotic ecosystems.</p>
       </div>
       <div class="roadmap reveal">
         <article class="phase">
-          <div>
-            <span class="phase-no">NOW / 01</span>
-            <h3>Drone motor development</h3>
-            <p>Develop core electromagnetic and mechanical motor designs and move into bench prototype testing.</p>
-          </div>
-          <span class="phase-state">CURRENT STAGE</span>
+          <h3>Aerial propulsion</h3>
+          <p>High-efficiency brushless motors engineered for multirotor, inspection, VTOL, and heavy-lift aerial platforms.</p>
         </article>
         <article class="phase">
-          <div>
-            <span class="phase-no">NEXT / 02</span>
-            <h3>Custom actuation</h3>
-            <p>Develop integrated rotary actuators tailored to specific robotic joint and payload applications.</p>
-          </div>
-          <span class="phase-state">DEVELOPMENT DIRECTION</span>
+          <h3>Custom actuation</h3>
+          <p>Integrated rotary actuators combining motor, reduction, sensing, and control around your exact joint geometry.</p>
         </article>
         <article class="phase">
-          <div>
-            <span class="phase-no">FUTURE / 03</span>
-            <h3>Robotics ecosystems</h3>
-            <p>Expand across wider legged, industrial, subsea, and field robotics motion architectures.</p>
-          </div>
-          <span class="phase-state">LONG-TERM VISION</span>
+          <h3>Robotics ecosystems</h3>
+          <p>Scalable motion hardware supporting legged, industrial, subsea, and autonomous field platforms.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 06 / CONTACT CTA -->
+  <!-- Contact CTA -->
   <section class="section" id="contact">
     <div class="wrap contact-grid">
       <div class="info-panel reveal">
         <div>
-          <span class="micro" style="color:#EFA882">06 / CONTACT</span>
           <h2>Let’s talk motion.</h2>
-          <p>For engineering enquiries, reference hardware discussions, or custom actuator configurations, connect directly with our team in Gurugram.</p>
+          <p>For engineering enquiries, SR-Series specifications, or custom actuator configurations, connect directly with our team in Gurugram.</p>
         </div>
         <div>
           <div class="info-detail">
@@ -423,9 +371,8 @@
 
       <div class="card-surface reveal" style="display:flex;flex-direction:column;justify-content:space-between;gap:24px">
         <div>
-          <div class="section-no">NEXT STEPS</div>
           <h3 style="font-size:28px;letter-spacing:-0.035em;margin-bottom:10px">Choose how you want to start.</h3>
-          <p style="margin:0;color:var(--muted);font-size:15px">Share full torque, speed, and envelope targets via our 7-step configurator, or send a quick note to our engineering inbox.</p>
+          <p style="margin:0;color:var(--muted);font-size:15px">Share torque, speed, and envelope targets via our configurator, or send a note directly to our engineering inbox.</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:12px">
           <a class="btn" href="configurator.html" style="width:100%">Start an Engineering Configuration <span>↗</span></a>
@@ -447,13 +394,14 @@
       <a href="index.html#engineering">ENGINEERING</a>
       <a href="index.html#applications">APPLICATIONS</a>
       <a href="products.html">PRODUCTS</a>
+      <a href="mission.html">MISSION</a>
       <a href="configurator.html">CONFIGURATOR</a>
       <a href="contact.html">CONTACT</a>
     </div>
-    <span class="footer-meta" style="font-size:10px">© 2026 SPARROW ROBOTICS · INDIA</span>
+    <span class="footer-meta" style="font-size:10px">© 2026 SPARROW ROBOTICS</span>
   </div>
   <div class="footer-bottom">
-    <p>Sparrow Robotics is at the CAD and prototype development stage. Application areas shown are part of our long-term vision. Office: Sector 21, Gurugram, Haryana 122016, India.</p>
+    <p>Sparrow Robotics — Precision electric motors and integrated actuation systems. Sector 21, Gurugram, Haryana 122016, India.</p>
     <a class="mono" style="font-size:10px;color:var(--accent)" href="mailto:hello@sparrowbotics.com">HELLO@SPARROWBOTICS.COM</a>
   </div>
 </footer>

@@ -23,9 +23,9 @@
       <a href="index.html#engineering">Engineering</a>
       <a href="index.html#applications">Applications</a>
       <a href="products.html">Products</a>
+      <a href="mission.html">Mission</a>
       <a href="configurator.html" class="active">Configurator</a>
       <a href="contact.html">Contact</a>
-      <a href="index.html#company">Vision</a>
     </nav>
     <div class="header-actions">
       <a class="btn sm" href="configurator.html">Start a Configuration ↗</a>
@@ -37,9 +37,9 @@
       <a href="index.html#engineering">Engineering</a>
       <a href="index.html#applications">Applications</a>
       <a href="products.html">Products</a>
+      <a href="mission.html">Mission</a>
       <a href="configurator.html" class="active">Configurator</a>
       <a href="contact.html">Contact</a>
-      <a href="index.html#company">Our Vision</a>
       <a class="btn" href="configurator.html">Start a Configuration ↗</a>
     </nav>
   </div>
@@ -47,33 +47,31 @@
 
 <main class="wrap">
   <section class="config-intro">
-    <div class="eyebrow">ENGINEERING / CONFIGURATOR</div>
     <h1>Design the actuator around your robot, <em>not the other way around.</em></h1>
     <p>Share what you run today and what you would change. Complete the fields you know; we can discuss the rest together.</p>
     <div class="prefill-banner" id="prefillBanner" role="status">
       <span id="prefillText"></span>
-      <a href="configurator.html" class="mono" style="font-size:10px;text-decoration:underline">RESET</a>
+      <a href="configurator.html" class="mono" style="font-size:10px;text-decoration:underline">Reset</a>
     </div>
   </section>
 
-  <!-- Step Progress Bar -->
+  <!-- Quick Section Navigation -->
   <nav class="step-bar" aria-label="Configuration sections">
-    <a class="step-pill" href="#step-01">01 ROBOT</a>
-    <a class="step-pill" href="#step-02">02 BASELINE</a>
-    <a class="step-pill" href="#step-03">03 PERFORMANCE</a>
-    <a class="step-pill" href="#step-04">04 CONSTRAINTS</a>
-    <a class="step-pill" href="#step-05">05 PRIORITIES</a>
-    <a class="step-pill" href="#step-06">06 VOLUMES</a>
-    <a class="step-pill" href="#step-07">07 CONTACT</a>
+    <a class="step-pill" href="#step-01">Robot</a>
+    <a class="step-pill" href="#step-02">Baseline</a>
+    <a class="step-pill" href="#step-03">Performance</a>
+    <a class="step-pill" href="#step-04">Constraints</a>
+    <a class="step-pill" href="#step-05">Priorities</a>
+    <a class="step-pill" href="#step-06">Volumes</a>
+    <a class="step-pill" href="#step-07">Contact</a>
   </nav>
 
   <div class="config-grid">
     <form id="configForm">
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px;width:1px;height:1px">
 
-      <!-- 01 -->
       <section class="form-section" id="step-01">
-        <div class="form-section-head"><span class="step-num">01</span><h2>What you are building</h2></div>
+        <div class="form-section-head"><h2>What you are building</h2></div>
         <div class="group-title">Type of robot</div>
         <div class="choices">
           <label class="choice radio"><input type="radio" name="robotType" value="Humanoid"><span>Humanoid</span></label>
@@ -102,9 +100,8 @@
         </div>
       </section>
 
-      <!-- 02 -->
       <section class="form-section" id="step-02">
-        <div class="form-section-head"><span class="step-num">02</span><h2>What you use today</h2></div>
+        <div class="form-section-head"><h2>What you use today</h2></div>
         <div class="field-grid">
           <div class="field full">
             <label for="current">Actuator or motor you are using today</label>
@@ -131,9 +128,8 @@
         </div>
       </section>
 
-      <!-- 03 -->
       <section class="form-section" id="step-03">
-        <div class="form-section-head"><span class="step-num">03</span><h2>Performance targets</h2></div>
+        <div class="form-section-head"><h2>Performance targets</h2></div>
         <div class="field-grid">
           <div class="field"><label for="peakTorque">Peak torque</label><div class="unit"><input id="peakTorque" name="peakTorque" type="number" min="0" step="any"><em>N·m</em></div></div>
           <div class="field"><label for="continuousTorque">Continuous torque</label><div class="unit"><input id="continuousTorque" name="continuousTorque" type="number" min="0" step="any"><em>N·m</em></div></div>
@@ -154,9 +150,8 @@
         </div>
       </section>
 
-      <!-- 04 -->
       <section class="form-section" id="step-04">
-        <div class="form-section-head"><span class="step-num">04</span><h2>Constraints</h2></div>
+        <div class="form-section-head"><h2>Constraints</h2></div>
         <div class="field-grid">
           <div class="field"><label for="diameter">Max outside diameter</label><div class="unit"><input id="diameter" name="diameter" type="number" min="0" step="any"><em>mm</em></div></div>
           <div class="field"><label for="length">Max length</label><div class="unit"><input id="length" name="length" type="number" min="0" step="any"><em>mm</em></div></div>
@@ -179,9 +174,8 @@
         </div>
       </section>
 
-      <!-- 05 -->
       <section class="form-section" id="step-05">
-        <div class="form-section-head"><span class="step-num">05</span><h2>What to optimize for</h2></div>
+        <div class="form-section-head"><h2>What to optimize for</h2></div>
         <div class="group-title">Maximize (up to three)</div>
         <div class="choices">
           <label class="choice"><input type="checkbox" name="optimize" value="Peak torque"><span>Peak torque</span></label>
@@ -204,12 +198,11 @@
         </div>
       </section>
 
-      <!-- 06 -->
       <section class="form-section" id="step-06">
-        <div class="form-section-head"><span class="step-num">06</span><h2>Quantities and sourcing</h2></div>
+        <div class="form-section-head"><h2>Quantities and sourcing</h2></div>
         <div class="field-grid">
           <div class="field">
-            <label for="prototypeQty">Prototype quantity</label>
+            <label for="prototypeQty">Initial order quantity</label>
             <select id="prototypeQty" name="prototypeQty">
               <option value="">Select</option>
               <option>1–5</option>
@@ -254,9 +247,8 @@
         </div>
       </section>
 
-      <!-- 07 -->
       <section class="form-section" id="step-07">
-        <div class="form-section-head"><span class="step-num">07</span><h2>About you</h2></div>
+        <div class="form-section-head"><h2>About you</h2></div>
         <div class="field-grid">
           <div class="field"><label for="name">Name *</label><input id="name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="email">Work email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
@@ -287,16 +279,15 @@
       </div>
     </form>
 
-    <!-- Sticky Live Brief Sidebar -->
-    <aside class="brief-sidebar" aria-label="Live configuration brief">
-      <div class="micro" style="font-size:10px;color:var(--accent)">LIVE ENGINEERING BRIEF</div>
-      <h3>Structured Summary</h3>
+    <!-- Sticky Brief Sidebar -->
+    <aside class="brief-sidebar" aria-label="Configuration brief summary">
+      <h3 style="margin-top:0">Project Summary</h3>
       <pre class="brief-preview" id="briefPreview">SPARROW ROBOTICS — PROJECT BRIEF</pre>
       <div class="brief-actions">
         <button type="button" class="btn sm secondary" id="sidebarCopy">Copy Brief</button>
         <button type="button" class="btn sm secondary" id="sidebarDownload">Download .txt</button>
       </div>
-      <p class="hint" style="margin-top:14px">Updates automatically as you fill out steps 01–07. Share internally with your hardware team or submit directly to Sparrow.</p>
+      <p class="hint" style="margin-top:14px">Updates automatically as you complete the form. Share internally with your team or submit directly to Sparrow.</p>
     </aside>
   </div>
 </main>
@@ -311,13 +302,14 @@
       <a href="index.html#engineering">ENGINEERING</a>
       <a href="index.html#applications">APPLICATIONS</a>
       <a href="products.html">PRODUCTS</a>
+      <a href="mission.html">MISSION</a>
       <a href="configurator.html">CONFIGURATOR</a>
       <a href="contact.html">CONTACT</a>
     </div>
-    <span class="footer-meta" style="font-size:10px">© 2026 SPARROW ROBOTICS · INDIA</span>
+    <span class="footer-meta" style="font-size:10px">© 2026 SPARROW ROBOTICS</span>
   </div>
   <div class="footer-bottom">
-    <p>Sparrow Robotics is at the CAD and prototype development stage. Application areas shown are part of our long-term vision. Office: Sector 21, Gurugram, Haryana 122016, India.</p>
+    <p>Sparrow Robotics — Precision electric motors and integrated actuation systems. Sector 21, Gurugram, Haryana 122016, India.</p>
     <a class="mono" style="font-size:10px;color:var(--accent)" href="mailto:hello@sparrowbotics.com">HELLO@SPARROWBOTICS.COM</a>
   </div>
 </footer>

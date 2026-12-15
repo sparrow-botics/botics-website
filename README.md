@@ -7,6 +7,7 @@ Flagship multi-page static website for **Sparrow Robotics**, featuring a live 12
 ```text
 sparrow-robotics/
 ├── index.html                    # Homepage with 12-stage horizontal 3D WebGL hero
+├── mission.html                  # Sparrow Robotics mission, engineering principles & focus
 ├── products.html                 # Reference hardware catalogue + comparison matrix
 ├── configurator.html             # 7-step engineering configurator + sticky live brief
 ├── contact.html                  # Direct contact page (FormSubmit AJAX)

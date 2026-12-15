@@ -93,7 +93,6 @@
   // Products Catalogue Category Filters
   const filterPills = document.querySelectorAll('.filter-pill');
   const skuCards = document.querySelectorAll('.sku-card');
-  const skuCount = document.getElementById('sku-count');
   if (filterPills.length && skuCards.length) {
     filterPills.forEach((pill) => {
       pill.addEventListener('click', () => {
@@ -105,7 +104,6 @@
           card.hidden = !match;
           if (match) shown++;
         });
-        if (skuCount) skuCount.textContent = `${shown} SR-SERIES MODEL${shown === 1 ? '' : 'S'}`;
       });
     });
   }
@@ -143,10 +141,7 @@
         contactForm.reset();
       } catch (err) {
         console.error('Sparrow contact submission failed:', err);
-        status.textContent =
-          err.message && /activat/i.test(err.message)
-            ? 'This enquiry form needs email activation via FormSubmit at hello@sparrowbotics.com. You can also email us directly at hello@sparrowbotics.com.'
-            : 'We could not send this enquiry automatically. Please email hello@sparrowbotics.com directly.';
+        status.textContent = 'We could not send your enquiry automatically right now. Please email hello@sparrowbotics.com directly.';
         status.classList.add('show');
       } finally {
         btn.disabled = false;
