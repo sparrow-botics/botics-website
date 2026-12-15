@@ -1,69 +1,278 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Products & Motion Hardware — Sparrow Robotics</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
-:root{--paper:#FAF8F5;--white:#fff;--ink:#1A1D1A;--muted:#575B57;--line:#E6E1D6;--orange:#E05A2B;--sage:#2C423B;--sand:#F2EFE9}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}
-.mono,.eyebrow,.micro,.navlinks,.section-no,.meta{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.12em}
-.header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{font-weight:800;letter-spacing:.14em;font-size:13px;display:flex;gap:12px;align-items:center}.brandmark{width:34px;height:34px;border:1px solid var(--orange);border-radius:50%;display:grid;place-items:center;color:var(--orange)}
-.brand small{display:block;color:#858b83;font:9px 'DM Mono',monospace;letter-spacing:.2em}
-.navlinks{display:flex;gap:26px;font-size:10px;color:var(--muted)}.navlinks a:hover{color:var(--orange)}
-.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:18px;border-radius:999px;padding:13px 20px;background:var(--orange);color:#fff;font:10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--orange);transition:.25s}
-.btn.outline{background:transparent;color:var(--ink);border-color:var(--line)}.btn:hover,.nav-cta:hover{transform:translateY(-2px);filter:brightness(.96)}
-.hero{padding:74px 0 55px;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}
-.eyebrow,.section-no{font-size:10px;color:var(--orange)}h1{font-size:clamp(42px,6vw,76px);letter-spacing:-.07em;line-height:1.02;margin:18px 0 20px;font-weight:650}
-.lead{font-size:16px;color:var(--muted);max-width:600px}.hero-art{background:#111;border-radius:18px;overflow:hidden;min-height:310px;display:grid;place-items:center}.hero-art img{width:100%;height:100%;max-height:410px;object-fit:contain}
-.section{padding:45px 0;border-top:1px solid var(--line)}h2{font-size:30px;letter-spacing:-.05em;margin:0 0 20px}
-.spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.spec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.spec small{display:block;color:var(--muted);font:9px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}.spec strong{display:block;font-size:24px;margin-top:8px;letter-spacing:-.04em}
-.table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}.table td{padding:13px 16px;border-bottom:1px solid var(--line);font-size:13px}.table td:first-child{color:var(--muted);width:45%}.table tr:last-child td{border:0}
-.note{background:#EBF0EC;border-radius:14px;padding:20px;color:#40564c;font-size:12px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.footer{padding:32px 0 42px;border-top:1px solid var(--line);margin-top:55px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:20px}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:42px}.navlinks{display:none}.spec-grid{grid-template-columns:1fr 1fr}.footer{flex-direction:column}.wrap{width:calc(100% - 32px)}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF8F5">
+  <meta name="description" content="Sparrow Robotics SR-Series brushless propulsion motors and integrated robotic actuators.">
+  <title>Products &amp; Motion Hardware — Sparrow Robotics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="topline"></div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brandmark">S</span>
+      <span>SPARROW<span class="brand-sub">ROBOTICS</span></span>
+    </a>
+    <nav class="navlinks" aria-label="Primary navigation">
+      <a href="index.html#engineering">Engineering</a>
+      <a href="index.html#applications">Applications</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="configurator.html">Configurator</a>
+      <a href="contact.html">Contact</a>
+      <a href="index.html#company">Vision</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn sm" href="configurator.html">Start a Configuration ↗</a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobile-drawer">
+    <nav aria-label="Mobile navigation">
+      <a href="index.html#engineering">Engineering</a>
+      <a href="index.html#applications">Applications</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="configurator.html">Configurator</a>
+      <a href="contact.html">Contact</a>
+      <a href="index.html#company">Our Vision</a>
+      <a class="btn" href="configurator.html">Start a Configuration ↗</a>
+    </nav>
+  </div>
+</header>
 
-:root{--paper:#FAF8F5;--ink:#1A1D1A;--muted:#575B57;--line:#E6E1D6;--orange:#E05A2B;--sage:#2C423B}
-.brand small{display:none}.navlinks{font-size:11px;letter-spacing:.08em}.nav-cta,.btn{font-size:11px;letter-spacing:.07em}
-.eyebrow,.section-no,.spec small{font-size:11px;letter-spacing:.08em}.lead{font-size:17px;line-height:1.65}.spec{border-radius:18px;padding:24px}.spec p{font-size:14px!important;line-height:1.6;min-height:44px!important}.spec small{font-size:11px}.spec strong{font-size:22px}.hero-art{border-radius:18px}.note{font-size:13px;line-height:1.6}
-</style></head><body><div class="wrap"><header class="header"><a class="brand" href="index.html"><span class="brandmark">S</span><span>SPARROW<small>ROBOTICS</small></span></a><nav class="navlinks"><a href="index.html#engineering">ENGINEERING</a><a href="index.html#applications">APPLICATIONS</a><a href="products.html">PRODUCTS</a><a href="configurator.html">CONFIGURATOR</a><a href="contact.html">CONTACT</a></nav><a class="nav-cta" href="contact.html">CONTACT ↗</a></header><main><section class="hero"><div><div class="eyebrow">MOTION HARDWARE / PRODUCT INDEX</div><h1>Components for<br>machines in motion.</h1><p class="lead">Selected motors and actuators for reference.</p></div><div class="hero-art"><img src="assets/engineering-exploded.png" alt="Exploded electric motor assembly"></div></section><section class="section"><div class="section-no">01 / PRODUCT SELECTION</div><h2>Explore the range.</h2><p class="lead" style="font-size:13px;margin-bottom:26px">These are manufacturer products shown for reference. Sparrow does not claim to manufacture or stock them.</p><div class="spec-grid">
-    <article class="spec">
-      <small>FPV / AERIAL PROPULSION</small>
-      <h2 style="font-size:23px;margin:12px 0 6px">QPT 3115 KV900</h2>
-      <p style="color:#575B57;font-size:12px;min-height:58px">Brushless FPV motor for multirotor propulsion.</p>
-      <div style="display:flex;gap:18px;flex-wrap:wrap;margin:15px 0">
-        <span><small>KV</small><strong style="font-size:18px">900 KV</strong></span><span><small>MAX THRUST</small><strong style="font-size:18px">4,200 g</strong></span>
+<main>
+  <section class="wrap page-hero">
+    <div>
+      <div class="eyebrow">SPARROW ROBOTICS / SR-SERIES</div>
+      <h1 style="margin-top:16px">Actuators for<br><em>machines in motion.</em></h1>
+      <p class="lead">Explore the Sparrow SR-Series lineup across aerial propulsion (SR-100) and integrated robotic actuation (SR-200). Pick any model as a baseline in our configurator.</p>
+      <div class="hero-actions" style="margin-top:26px">
+        <a class="btn" href="configurator.html">Configure Custom Spec <span>↗</span></a>
+        <a class="btn secondary" href="#comparison-matrix">Compare Specs ↓</a>
       </div>
-      <div class="actions"><a class="btn" href="products/qpt-3115-kv900.html">VIEW PRODUCT ↗</a><a class="btn outline" href="https://quanteonworld.com/product/qpt-3115-fpv-drone-motor/" target="_blank" rel="noopener">SOURCE ↗</a></div>
-    </article>
-    <article class="spec">
-      <small>HEAVY-LIFT / UAV PROPULSION</small>
-      <h2 style="font-size:23px;margin:12px 0 6px">QPT 4720 KV380</h2>
-      <p style="color:#575B57;font-size:12px;min-height:58px">High-power motor for heavy-lift UAV platforms.</p>
-      <div style="display:flex;gap:18px;flex-wrap:wrap;margin:15px 0">
-        <span><small>KV</small><strong style="font-size:18px">380 KV</strong></span><span><small>MAX THRUST</small><strong style="font-size:18px">8 kg</strong></span>
+    </div>
+    <div class="page-hero-visual is-exploded">
+      <img src="assets/engineering-exploded.png" alt="Exploded electric motor and planetary gearbox architecture">
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-no">01 / SPARROW SR-SERIES LINEUP</div>
+      <div class="filter-bar">
+        <div>
+          <h2>Explore the range.</h2>
+          <p class="section-intro" style="margin-top:8px;max-width:600px">Uniform propulsion and rotary actuation classes designed around payload, torque density, and thermal efficiency.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px">
+          <div class="filter-pills" role="group" aria-label="Filter SR-Series models by category">
+            <button type="button" class="filter-pill active" data-filter="all">ALL (5)</button>
+            <button type="button" class="filter-pill" data-filter="aerial">SR-100 PROPULSION (3)</button>
+            <button type="button" class="filter-pill" data-filter="actuator">SR-200 ACTUATORS (2)</button>
+          </div>
+          <span class="mono" id="sku-count" style="font-size:10px;color:var(--muted-soft)">5 SR-SERIES MODELS</span>
+        </div>
       </div>
-      <div class="actions"><a class="btn" href="products/qpt-4720-kv380.html">VIEW PRODUCT ↗</a><a class="btn outline" href="https://quanteonworld.com/product/qpt-4720-drone-motor/" target="_blank" rel="noopener">SOURCE ↗</a></div>
-    </article>
-    <article class="spec">
-      <small>INTEGRATED QDD ACTUATOR</small>
-      <h2 style="font-size:23px;margin:12px 0 6px">RobStride 01</h2>
-      <p style="color:#575B57;font-size:12px;min-height:58px">Integrated actuator with motor, reducer, driver and encoder.</p>
-      <div style="display:flex;gap:18px;flex-wrap:wrap;margin:15px 0">
-        <span><small>PEAK TORQUE</small><strong style="font-size:18px">17 N·m</strong></span><span><small>REDUCTION</small><strong style="font-size:18px">7.75:1</strong></span>
+
+      <div class="sku-grid">
+        <!-- Sparrow SR-101 -->
+        <article class="sku-card" data-category="aerial">
+          <div>
+            <span class="micro" style="font-size:10px;color:var(--accent)">SR-100 SERIES · AERIAL PROPULSION</span>
+            <h3>Sparrow SR-101</h3>
+            <p>10-inch brushless FPV propulsion motor engineered for responsive multirotor thrust.</p>
+          </div>
+          <div class="sku-metrics">
+            <div class="sku-metric"><small>KV RATING</small><strong>900 KV</strong></div>
+            <div class="sku-metric"><small>MAX THRUST</small><strong>4,200 g</strong></div>
+            <div class="sku-metric"><small>MAX POWER</small><strong>1,600 W</strong></div>
+            <div class="sku-metric"><small>WEIGHT</small><strong>108 g</strong></div>
+          </div>
+          <div class="sku-actions">
+            <a class="btn sm" href="products/sparrow-sr-101.html">View Details ↗</a>
+            <a class="btn sm secondary" href="configurator.html?robot=Drone+or+UAV&amp;need=Drone+motor&amp;baseline=Sparrow+SR-101">Use as Baseline ↗</a>
+          </div>
+        </article>
+
+        <!-- Sparrow SR-102 -->
+        <article class="sku-card" data-category="aerial">
+          <div>
+            <span class="micro" style="font-size:10px;color:var(--accent)">SR-100 SERIES · HEAVY FPV PROPULSION</span>
+            <h3>Sparrow SR-102</h3>
+            <p>High-thrust brushless motor built for demanding 6S/8S aerial payloads.</p>
+          </div>
+          <div class="sku-metrics">
+            <div class="sku-metric"><small>KV RATING</small><strong>450 KV</strong></div>
+            <div class="sku-metric"><small>MAX THRUST</small><strong>3,565 g</strong></div>
+            <div class="sku-metric"><small>CONFIG</small><strong>12N14P</strong></div>
+            <div class="sku-metric"><small>WEIGHT</small><strong>215 g</strong></div>
+          </div>
+          <div class="sku-actions">
+            <a class="btn sm" href="products/sparrow-sr-102.html">View Details ↗</a>
+            <a class="btn sm secondary" href="configurator.html?robot=Drone+or+UAV&amp;need=Drone+motor&amp;baseline=Sparrow+SR-102">Use as Baseline ↗</a>
+          </div>
+        </article>
+
+        <!-- Sparrow SR-103 -->
+        <article class="sku-card" data-category="aerial">
+          <div>
+            <span class="micro" style="font-size:10px;color:var(--accent)">SR-100 SERIES · HEAVY-LIFT UAV</span>
+            <h3>Sparrow SR-103</h3>
+            <p>High-power 6S–12S motor for heavy-lift inspection, VTOL, and logistics UAVs.</p>
+          </div>
+          <div class="sku-metrics">
+            <div class="sku-metric"><small>KV RATING</small><strong>380 KV</strong></div>
+            <div class="sku-metric"><small>MAX THRUST</small><strong>8 kg</strong></div>
+            <div class="sku-metric"><small>VOLTAGE</small><strong>6S–12S</strong></div>
+            <div class="sku-metric"><small>WEIGHT</small><strong>317.8 g</strong></div>
+          </div>
+          <div class="sku-actions">
+            <a class="btn sm" href="products/sparrow-sr-103.html">View Details ↗</a>
+            <a class="btn sm secondary" href="configurator.html?robot=Drone+or+UAV&amp;need=Drone+motor&amp;baseline=Sparrow+SR-103">Use as Baseline ↗</a>
+          </div>
+        </article>
+
+        <!-- Sparrow SR-201 -->
+        <article class="sku-card" data-category="actuator">
+          <div>
+            <span class="micro" style="font-size:10px;color:var(--sage)">SR-200 SERIES · INTEGRATED QDD ACTUATOR</span>
+            <h3>Sparrow SR-201</h3>
+            <p>Integrated quasi-direct-drive actuator combining motor, planetary reducer, FOC driver, and encoder.</p>
+          </div>
+          <div class="sku-metrics">
+            <div class="sku-metric"><small>PEAK TORQUE</small><strong>17 N·m</strong></div>
+            <div class="sku-metric"><small>REDUCTION</small><strong>7.75:1</strong></div>
+            <div class="sku-metric"><small>VOLTAGE</small><strong>24–48 V</strong></div>
+            <div class="sku-metric"><small>WEIGHT</small><strong>380 g</strong></div>
+          </div>
+          <div class="sku-actions">
+            <a class="btn sm" href="products/sparrow-sr-201.html">View Details ↗</a>
+            <a class="btn sm secondary" href="configurator.html?robot=Quadruped&amp;need=Rotary+actuator+(motor,+gearbox,+driver)&amp;baseline=Sparrow+SR-201">Use as Baseline ↗</a>
+          </div>
+        </article>
+
+        <!-- Sparrow SR-202 -->
+        <article class="sku-card" data-category="actuator">
+          <div>
+            <span class="micro" style="font-size:10px;color:var(--sage)">SR-200 SERIES · COMPACT ACTUATOR</span>
+            <h3>Sparrow SR-202</h3>
+            <p>Compact 3-in-1 integrated actuator for desktop quadrupeds, arms, and R&amp;D platforms.</p>
+          </div>
+          <div class="sku-metrics">
+            <div class="sku-metric"><small>PEAK TORQUE</small><strong>6 N·m</strong></div>
+            <div class="sku-metric"><small>REDUCTION</small><strong>9:1</strong></div>
+            <div class="sku-metric"><small>VOLTAGE</small><strong>15–60 V</strong></div>
+            <div class="sku-metric"><small>WEIGHT</small><strong>242 g</strong></div>
+          </div>
+          <div class="sku-actions">
+            <a class="btn sm" href="products/sparrow-sr-202.html">View Details ↗</a>
+            <a class="btn sm secondary" href="configurator.html?robot=Arm+or+manipulator&amp;need=Rotary+actuator+(motor,+gearbox,+driver)&amp;baseline=Sparrow+SR-202">Use as Baseline ↗</a>
+          </div>
+        </article>
       </div>
-      <div class="actions"><a class="btn" href="products/robstride-01.html">VIEW PRODUCT ↗</a><a class="btn outline" href="https://robstride.com/products/robStride01" target="_blank" rel="noopener">SOURCE ↗</a></div>
-    </article>
-    <article class="spec">
-      <small>HEAVY FPV / AERIAL PROPULSION</small>
-      <h2 style="font-size:23px;margin:12px 0 6px">QPT 4214 KV450</h2>
-      <p style="color:#575B57;font-size:12px;min-height:58px">Brushless motor for high-thrust aerial platforms.</p>
-      <div style="display:flex;gap:18px;flex-wrap:wrap;margin:15px 0">
-        <span><small>KV</small><strong style="font-size:18px">450 KV</strong></span><span><small>MAX THRUST</small><strong style="font-size:18px">3,565 g</strong></span>
+    </div>
+  </section>
+
+  <!-- 02 / SIDE-BY-SIDE COMPARISON MATRIX -->
+  <section class="section" id="comparison-matrix" style="background:var(--sand)">
+    <div class="wrap">
+      <div class="section-no">02 / SR-SERIES SPECIFICATION MATRIX</div>
+      <h2 style="margin-bottom:24px">Side-by-side parameters.</h2>
+      <div class="table-scroll">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Series Class</th>
+              <th>Primary Output</th>
+              <th>Reduction / KV</th>
+              <th>Voltage Class</th>
+              <th>Mass</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="products/sparrow-sr-101.html" style="color:var(--accent)">Sparrow SR-101</a></td>
+              <td>SR-100 Aerial Propulsion</td>
+              <td>4,200 g Max Thrust</td>
+              <td>900 KV</td>
+              <td>6S LiPo</td>
+              <td>108 g</td>
+              <td><a href="configurator.html?need=Drone+motor&amp;baseline=Sparrow+SR-101" class="mono" style="font-size:10px;color:var(--sage)">BASELINE ↗</a></td>
+            </tr>
+            <tr>
+              <td><a href="products/sparrow-sr-102.html" style="color:var(--accent)">Sparrow SR-102</a></td>
+              <td>SR-100 Heavy FPV</td>
+              <td>3,565 g Max Thrust</td>
+              <td>450 KV</td>
+              <td>6S / 8S LiPo</td>
+              <td>215 g</td>
+              <td><a href="configurator.html?need=Drone+motor&amp;baseline=Sparrow+SR-102" class="mono" style="font-size:10px;color:var(--sage)">BASELINE ↗</a></td>
+            </tr>
+            <tr>
+              <td><a href="products/sparrow-sr-103.html" style="color:var(--accent)">Sparrow SR-103</a></td>
+              <td>SR-100 Heavy-Lift UAV</td>
+              <td>8 kg Max Thrust</td>
+              <td>380 KV</td>
+              <td>6S / 8S / 12S</td>
+              <td>317.8 g</td>
+              <td><a href="configurator.html?need=Drone+motor&amp;baseline=Sparrow+SR-103" class="mono" style="font-size:10px;color:var(--sage)">BASELINE ↗</a></td>
+            </tr>
+            <tr>
+              <td><a href="products/sparrow-sr-201.html" style="color:var(--accent)">Sparrow SR-201</a></td>
+              <td>SR-200 Integrated QDD</td>
+              <td>17 N·m Peak / 6 N·m Rated</td>
+              <td>7.75:1</td>
+              <td>24–48 V (36 V nom.)</td>
+              <td>380 g</td>
+              <td><a href="configurator.html?need=Rotary+actuator+(motor,+gearbox,+driver)&amp;baseline=Sparrow+SR-201" class="mono" style="font-size:10px;color:var(--sage)">BASELINE ↗</a></td>
+            </tr>
+            <tr>
+              <td><a href="products/sparrow-sr-202.html" style="color:var(--accent)">Sparrow SR-202</a></td>
+              <td>SR-200 Compact Actuator</td>
+              <td>6 N·m Peak / 1.8 N·m Rated</td>
+              <td>9:1</td>
+              <td>15–60 V (48 V nom.)</td>
+              <td>242 g</td>
+              <td><a href="configurator.html?need=Rotary+actuator+(motor,+gearbox,+driver)&amp;baseline=Sparrow+SR-202" class="mono" style="font-size:10px;color:var(--sage)">BASELINE ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <div class="actions"><a class="btn" href="products/qpt-4214-kv450.html">VIEW PRODUCT ↗</a><a class="btn outline" href="https://quanteonworld.com/product/4214-fpv-drone-motor/" target="_blank" rel="noopener">SOURCE ↗</a></div>
-    </article>
-    <article class="spec">
-      <small>DEVELOPER / EDUCATION ACTUATOR</small>
-      <h2 style="font-size:23px;margin:12px 0 6px">EduLite 05</h2>
-      <p style="color:#575B57;font-size:12px;min-height:58px">Compact integrated actuator for development and education.</p>
-      <div style="display:flex;gap:18px;flex-wrap:wrap;margin:15px 0">
-        <span><small>PEAK TORQUE</small><strong style="font-size:18px">6 N·m</strong></span><span><small>REDUCTION</small><strong style="font-size:18px">9:1</strong></span>
+
+      <div class="notice-box" style="margin-top:26px">
+        <strong>Engineering status:</strong> Sparrow Robotics is currently in the CAD and prototype development stage. Parameters listed for the Sparrow SR-Series represent target baseline configurations; contact our engineering team to confirm exact test conditions and custom winding or gearing options.
       </div>
-      <div class="actions"><a class="btn" href="products/edulite-05.html">VIEW PRODUCT ↗</a><a class="btn outline" href="https://robstride.com/products/eduLite05" target="_blank" rel="noopener">SOURCE ↗</a></div>
-    </article></div></section><div class="note" style="margin-top:24px">Sparrow Robotics is in the CAD and prototype development stage. Confirm current specifications and availability with each manufacturer.</div></main><footer class="footer"><a href="index.html">← SPARROW ROBOTICS</a><span>© 2026 SPARROW ROBOTICS · INDIA</span></footer></div></body></html>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap site-footer">
+  <div class="footer-top">
+    <a class="brand" href="index.html">
+      <span class="brandmark">S</span>
+      <span>SPARROW<span class="brand-sub">ROBOTICS</span></span>
+    </a>
+    <div class="footer-links">
+      <a href="index.html#engineering">ENGINEERING</a>
+      <a href="index.html#applications">APPLICATIONS</a>
+      <a href="products.html">PRODUCTS</a>
+      <a href="configurator.html">CONFIGURATOR</a>
+      <a href="contact.html">CONTACT</a>
+    </div>
+    <span class="footer-meta" style="font-size:10px">© 2026 SPARROW ROBOTICS · INDIA</span>
+  </div>
+  <div class="footer-bottom">
+    <p>Sparrow Robotics is at the CAD and prototype development stage. Application areas shown are part of our long-term vision. Office: Sector 21, Gurugram, Haryana 122016, India.</p>
+    <a class="mono" style="font-size:10px;color:var(--accent)" href="mailto:hello@sparrowbotics.com">HELLO@SPARROWBOTICS.COM</a>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
