@@ -228,7 +228,10 @@
       successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } catch (error) {
       console.error('Sparrow configurator submission failed:', error);
-      successEl.querySelector('p').textContent = 'We could not send this automatically right now. Your brief is ready below to copy or download and email to hello@sparrowbotics.com.'; please email it to hello@sparrowbotics.com.';
+      successEl.querySelector('p').textContent =
+        error.message && /activat/i.test(error.message)
+          ? 'The email form needs activation. Please check the activation message sent by FormSubmit to hello@sparrowbotics.com. Your brief is still ready to copy or download.'
+          : 'We could not send this automatically. Your brief is still available to copy or download; please email it to hello@sparrowbotics.com.';
       successEl.classList.add('show');
       successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } finally {

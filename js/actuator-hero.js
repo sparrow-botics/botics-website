@@ -5,6 +5,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const stageEl = document.getElementById('actuator-stage');
 const canvasWrap = document.getElementById('hero-canvas-wrap');
 const fallbackEl = document.getElementById('stage-fallback');
+const phaseReadout = document.getElementById('stage-phase-readout');
 const explodeSlider = document.getElementById('explode-slider');
 const toggleExplodeBtn = document.getElementById('btn-toggle-explode');
 const replayBtn = document.getElementById('btn-replay');
@@ -14,6 +15,7 @@ if (stageEl && canvasWrap) {
   initActuatorHero().catch((err) => {
     console.warn('3D Actuator Hero fallback triggered:', err);
     if (fallbackEl) fallbackEl.style.display = 'flex';
+    if (phaseReadout) phaseReadout.textContent = 'STATIC REFERENCE VIEW';
   });
 }
 
@@ -496,18 +498,22 @@ async function initActuatorHero() {
       targetExplode = 0;
       camTargetPos.set(3.1, 2.1, 10.4);
       camTargetLook.set(0, 0, 0);
+      if (phaseReadout) phaseReadout.textContent = '01 / INTEGRATED ASSEMBLY';
     } else if (mode === 'motor') {
       targetExplode = 0.82;
       camTargetPos.set(-2.3, 1.9, 9.6);
       camTargetLook.set(-1.8, 0, 0);
+      if (phaseReadout) phaseReadout.textContent = '02 / 12-COIL STATOR & ROTOR';
     } else if (mode === 'gearbox') {
       targetExplode = 0.86;
       camTargetPos.set(3.0, 1.9, 9.2);
       camTargetLook.set(2.5, 0, 0);
+      if (phaseReadout) phaseReadout.textContent = '03 / PLANETARY REDUCTION STAGE';
     } else if (mode === 'output') {
       targetExplode = 0.78;
       camTargetPos.set(6.2, 1.7, 8.4);
       camTargetLook.set(4.5, 0, 0);
+      if (phaseReadout) phaseReadout.textContent = '04 / OUTPUT FLANGE & KEYED SHAFT';
     }
 
     if (explodeSlider) explodeSlider.value = String(Math.round(targetExplode * 100));
@@ -555,6 +561,8 @@ async function initActuatorHero() {
       camTargetPos.set(next > 0.5 ? 0.6 : 3.1, next > 0.5 ? 2.4 : 2.1, next > 0.5 ? 14.8 : 10.4);
       camTargetLook.set(0, 0, 0);
       lerpCam = true;
+      if (phaseReadout) {
+        phaseReadout.textContent = next > 0.5 ? 'EXPLODED — 12 SUB-ASSEMBLIES' : 'ASSEMBLED — READY FOR MOTION';
       }
     });
   }
@@ -567,6 +575,8 @@ async function initActuatorHero() {
         toggleExplodeBtn.classList.toggle('active', targetExplode > 0.35);
         toggleExplodeBtn.textContent = targetExplode > 0.35 ? 'ASSEMBLE' : 'EXPLODE';
       }
+      if (phaseReadout) {
+        phaseReadout.textContent = `MANUAL EXPLODE — ${e.target.value}%`;
       }
     });
   }
@@ -612,6 +622,7 @@ async function initActuatorHero() {
           THREE.MathUtils.lerp(12.2, 10.6, t)
         );
         warmSweep.position.x = THREE.MathUtils.lerp(-7, 5, t);
+        if (phaseReadout) phaseReadout.textContent = '01 / REVEAL — DESCENT';
       } else if (seqTime <= 4.8) {
         // Phase 2: Wide horizontal explosion along X-axis + orbital inspection glide
         const t = easeInOutCubic((seqTime - 1.8) / 3.0);
@@ -621,6 +632,7 @@ async function initActuatorHero() {
         const dist = THREE.MathUtils.lerp(10.6, 15.2, Math.min(1, t * 1.25));
         camera.position.set(Math.sin(angle) * dist, THREE.MathUtils.lerp(2.2, 2.55, t), Math.cos(angle) * dist);
         controls.target.set(0, 0, 0);
+        if (phaseReadout) phaseReadout.textContent = '02 / EXPLODED — 12 SUB-ASSEMBLIES';
       } else if (seqTime <= 7.2) {
         // Phase 3: Precision sequential lock-in assembly
         const t = easeInOutCubic((seqTime - 4.8) / 2.4);
@@ -629,15 +641,18 @@ async function initActuatorHero() {
         const dist = THREE.MathUtils.lerp(15.2, 10.4, t);
         camera.position.set(Math.sin(angle) * dist, THREE.MathUtils.lerp(2.55, 2.1, t), Math.cos(angle) * dist);
         controls.target.set(0, 0, 0);
+        if (phaseReadout) phaseReadout.textContent = '03 / PRECISION ASSEMBLY';
       } else if (seqTime <= SEQ_DURATION) {
         // Phase 4: Hero three-quarter lock & live mechanical shaft rotation
         const t = easeInOutCubic((seqTime - 7.2) / (SEQ_DURATION - 7.2));
         targetExplode = 0;
         camera.position.lerp(new THREE.Vector3(3.1, 2.1, 10.4), t * 0.14);
         controls.target.lerp(new THREE.Vector3(0, 0, 0), 0.1);
+        if (phaseReadout) phaseReadout.textContent = '04 / LIVE MOTION — READY';
       } else {
         playingSeq = false;
         targetExplode = 0;
+        if (phaseReadout) phaseReadout.textContent = '01 / INTEGRATED ASSEMBLY';
       }
       if (explodeSlider) explodeSlider.value = String(Math.round(targetExplode * 100));
     }
